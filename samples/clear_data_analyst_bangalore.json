@@ -1,0 +1,177 @@
+{
+  "role": "Data Analyst",
+  "location": "Bangalore",
+  "seniority": null,
+  "work_mode": null,
+  "currency": "INR",
+  "summary": "The Bangalore market for Data Analysts shows active demand with 49 relevant postings, though compensation data is sparsely disclosed across employers. Top required technical skills focus heavily on database query and visualization tools like SQL and Power BI.",
+  "insights": [
+    {
+      "category": "demand",
+      "finding": "There is a strong volume of active opportunities with 49 relevant postings recorded in the Bangalore market.",
+      "confidence": "High",
+      "supporting_postings": 49,
+      "confidence_rationale": "High confidence as supporting postings of 49 meets or exceeds the threshold of 30 relevant postings."
+    },
+    {
+      "category": "compensation",
+      "finding": "Only 7 employer-disclosed salaries are available, showing a median annual compensation of 1450000 INR with a Q1-Q3 range of 1100000 INR to 1550000 INR.",
+      "confidence": "Medium",
+      "supporting_postings": 7,
+      "confidence_rationale": "Medium confidence as 7 disclosed salaries fall within the 5-14 employer-disclosed salaries threshold."
+    },
+    {
+      "category": "skills",
+      "finding": "SQL leads the technical skill requirements appearing across 3 postings, followed closely by Power BI in 2 postings.",
+      "confidence": "High",
+      "supporting_postings": 49,
+      "confidence_rationale": "High confidence as total relevant postings of 49 exceed the 30 posting threshold."
+    }
+  ],
+  "recommendations": {
+    "suggested_job_title": "Data Analyst",
+    "salary_band": "1100000 - 1550000 INR annual",
+    "top_skills_to_lead": [
+      "SQL",
+      "Power BI",
+      "DAX",
+      "Power Query",
+      "Databricks",
+      "Tableau",
+      "Azure",
+      "Python"
+    ],
+    "hiring_strategy_note": "Highlight competitive pay and emphasize core analytical tools like SQL and Power BI clearly in your job descriptions to attract qualified local talent."
+  },
+  "hiring_outlook": {
+    "rating": "Competitive",
+    "one_line_reason": "Active hiring across multiple employers combined with limited salary transparency makes standing out with clear compensation essential."
+  },
+  "metrics": {
+    "total_fetched_deduped": 49,
+    "relevant_postings": 49,
+    "filtered_irrelevant": 0,
+    "recency": {
+      "last_7_days": 20,
+      "days_8_to_14": 12,
+      "days_15_to_30": 17,
+      "older_than_30_days": 0,
+      "unknown_date": 0
+    },
+    "top_employers": [
+      {
+        "company": "Eurofins GSC IT DC",
+        "postings": 3
+      },
+      {
+        "company": "Smiths Detection",
+        "postings": 2
+      },
+      {
+        "company": "Euromonitor",
+        "postings": 2
+      },
+      {
+        "company": "HyrHub",
+        "postings": 2
+      },
+      {
+        "company": "Labcorp",
+        "postings": 2
+      },
+      {
+        "company": "India’s first online school",
+        "postings": 1
+      },
+      {
+        "company": "ascendion",
+        "postings": 1
+      },
+      {
+        "company": "Gururo",
+        "postings": 1
+      }
+    ],
+    "compensation": {
+      "currency": "INR",
+      "period": "annual",
+      "total_relevant_postings": 49,
+      "disclosed_count": 7,
+      "disclosed_share_pct": 14.3,
+      "predicted_only_count": 0,
+      "missing_count": 42,
+      "min_annual": 600000.0,
+      "q1_25th_annual": 1100000.0,
+      "median_annual": 1450000.0,
+      "q3_75th_annual": 1550000.0,
+      "max_annual": 2000000.0,
+      "includes_predicted_in_stats": false,
+      "fx_assumptions": []
+    },
+    "top_skills": [
+      {
+        "skill": "SQL",
+        "postings": 3,
+        "share_pct": 6.1
+      },
+      {
+        "skill": "Power BI",
+        "postings": 2,
+        "share_pct": 4.1
+      },
+      {
+        "skill": "DAX",
+        "postings": 1,
+        "share_pct": 2.0
+      },
+      {
+        "skill": "Power Query",
+        "postings": 1,
+        "share_pct": 2.0
+      },
+      {
+        "skill": "Databricks",
+        "postings": 1,
+        "share_pct": 2.0
+      },
+      {
+        "skill": "Tableau",
+        "postings": 1,
+        "share_pct": 2.0
+      },
+      {
+        "skill": "Azure",
+        "postings": 1,
+        "share_pct": 2.0
+      },
+      {
+        "skill": "Python",
+        "postings": 1,
+        "share_pct": 2.0
+      },
+      {
+        "skill": "Salesforce",
+        "postings": 1,
+        "share_pct": 2.0
+      }
+    ]
+  },
+  "run_notes": {
+    "questions_asked": [],
+    "postings_fetched_raw": 50,
+    "postings_deduplicated": 49,
+    "postings_analysed": 49,
+    "search_retries_used": 0,
+    "broadening_steps": [],
+    "assumptions": [
+      "Defaulted reporting currency to 'INR' based on market 'in'.",
+      "Removed 1 duplicate postings across pages/variants (attempt 1)."
+    ],
+    "warnings": [],
+    "confidence_thresholds": {
+      "demand_and_skills": "High >= 30 relevant postings; Medium 10-29 relevant postings; Low < 10 relevant postings.",
+      "compensation": "High >= 15 employer-disclosed salaries; Medium 5-14 employer-disclosed salaries; Low < 5 disclosed salaries or predicted-only estimates."
+    },
+    "model_used": "gemini-3.5-flash-lite"
+  }
+}

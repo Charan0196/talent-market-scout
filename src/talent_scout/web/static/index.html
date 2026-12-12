@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Talent Market Scout Agent</title>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --surface: #ffffff;
+      --border: #e2e6f0;
+      --text: #182033;
+      --muted: #5a657d;
+      --primary: #4338ca;
+      --primary-hover: #3730a3;
+      --green-bg: #ecfdf5;
+      --green-fg: #047857;
+      --amber-bg: #fffbeb;
+      --amber-fg: #b45309;
+      --red-bg: #fef2f2;
+      --red-fg: #b91c1c;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(24, 32, 51, 0.06);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 28px 20px 60px;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    h1 { margin: 0 0 4px; font-size: 1.75rem; letter-spacing: -0.02em; }
+    .subtitle { color: var(--muted); margin: 0; font-size: 0.95rem; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .chip {
+      background: #eef2ff;
+      color: var(--primary);
+      border: 1px solid #c7d2fe;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip:hover { background: #e0e7ff; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+    }
+    label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text);
+    }
+    textarea { min-height: 82px; resize: vertical; }
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+    .checkbox-row input { width: auto; }
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+    button.primary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 18px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.primary:hover { background: var(--primary-hover); }
+    button.primary:disabled { opacity: 0.55; cursor: not-allowed; }
+    button.secondary {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .status-text { color: var(--muted); font-size: 0.9rem; }
+    .hidden { display: none; }
+    .pause-card {
+      border-left: 4px solid #d97706;
+      background: #fffdf7;
+    }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .badge-high, .outlook-favourable { background: var(--green-bg); color: var(--green-fg); }
+    .badge-medium, .outlook-competitive { background: var(--amber-bg); color: var(--amber-fg); }
+    .badge-low, .outlook-hard-to-fill { background: var(--red-bg); color: var(--red-fg); }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin: 14px 0;
+    }
+    .kpi {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .kpi-label { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+    .kpi-val { font-size: 1.15rem; font-weight: 700; margin-top: 3px; }
+    .insight-item {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .insight-item:last-child { border-bottom: none; }
+    .skill-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 7px;
+      font-size: 0.88rem;
+    }
+    .skill-name { width: 150px; font-weight: 600; }
+    .skill-bar-bg {
+      flex: 1;
+      height: 10px;
+      background: #eef2ff;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .skill-bar-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+    }
+    .pref-hint {
+      font-size: 0.8rem;
+      color: var(--primary);
+      margin-top: 4px;
+    }
+    .error-box {
+      background: var(--red-bg);
+      color: var(--red-fg);
+      border: 1px solid #fecaca;
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Talent Market Scout Agent</h1>
+        <p class="subtitle">Human-in-the-loop LangGraph agent turning hiring requests into evidence-backed market briefs.</p>
+      </div>
+    </header>
+
+    <div id="errorBox" class="error-box hidden"></div>
+
+    <section class="card">
+      <div class="presets">
+        <button type="button" class="chip" onclick="applyPreset('Data Analyst', 'Bangalore', '', '', '')">Clear: Data Analyst · Bangalore</button>
+        <button type="button" class="chip" onclick="applyPreset('Engineer', 'Texas', '', '', '')">Ambiguous: Engineer · Texas</button>
+        <button type="button" class="chip" onclick="applyPreset('Rust Systems Engineer', 'Boise, Idaho', 'Senior', '', 'USD')">Niche/Sparse: Rust · Boise</button>
+      </div>
+      <form id="intakeForm">
+        <div class="grid">
+          <div>
+            <label for="role">Role *</label>
+            <input id="role" required placeholder="e.g. Data Analyst" />
+          </div>
+          <div>
+            <label for="location">Location</label>
+            <input id="location" placeholder="e.g. Bangalore or Austin, TX" />
+          </div>
+          <div>
+            <label for="seniority">Seniority (optional)</label>
+            <input id="seniority" placeholder="e.g. Senior, Mid" />
+          </div>
+          <div>
+            <label for="workMode">Work Mode (optional)</label>
+            <select id="workMode">
+              <option value="">Any / Unspecified</option>
+              <option value="remote">Remote</option>
+              <option value="hybrid">Hybrid</option>
+              <option value="onsite">On-site</option>
+            </select>
+          </div>
+          <div>
+            <label for="currency">Currency (optional)</label>
+            <input id="currency" placeholder="Auto (e.g. USD, INR, GBP)" />
+            <div id="prefHint" class="pref-hint hidden"></div>
+          </div>
+          <div>
+            <label for="userId">CSM User ID (Store Memory)</label>
+            <input id="userId" value="default_csm" />
+          </div>
+        </div>
+        <label class="checkbox-row">
+          <input type="checkbox" id="approvePlan" />
+          Pause to review/edit Search Plan before fetching Adzuna postings (HITL Gate 2)
+        </label>
+        <div class="actions">
+          <button type="submit" id="runBtn" class="primary">Run Market Scout</button>
+          <span id="statusText" class="status-text"></span>
+        </div>
+      </form>
+    </section>
+
+    <section id="pauseCard" class="card pause-card hidden"></section>
+    <section id="briefSection" class="hidden"></section>
+  </div>
+
+  <script>
+    let currentThreadId = null;
+    let latestBriefData = null;
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function showError(msg) {
+      const box = document.getElementById("errorBox");
+      if (!msg) {
+        box.classList.add("hidden");
+        box.textContent = "";
+      } else {
+        box.textContent = msg;
+        box.classList.remove("hidden");
+      }
+    }
+
+    function setLoading(loading, msg = "") {
+      document.getElementById("runBtn").disabled = loading;
+      document.getElementById("statusText").textContent = msg;
+    }
+
+    function applyPreset(role, location, seniority, workMode, currency) {
+      document.getElementById("role").value = role;
+      document.getElementById("location").value = location;
+      document.getElementById("seniority").value = seniority;
+      document.getElementById("workMode").value = workMode;
+      document.getElementById("currency").value = currency;
+    }
+
+    async function refreshPreferences() {
+      const uid = document.getElementById("userId").value.trim() || "default_csm";
+      try {
+        const res = await fetch(`/api/preferences/${encodeURIComponent(uid)}`);
+        const data = await res.json();
+        const hint = document.getElementById("prefHint");
+        if (data.preferences && data.preferences.currency) {
+          hint.textContent = `Remembered in Store: ${data.preferences.currency}`;
+          hint.classList.remove("hidden");
+        } else {
+          hint.classList.add("hidden");
+        }
+      } catch (_) {}
+    }
+
+    document.getElementById("userId").addEventListener("change", refreshPreferences);
+    refreshPreferences();
+
+    document.getElementById("intakeForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      showError(null);
+      document.getElementById("pauseCard").classList.add("hidden");
+      document.getElementById("briefSection").classList.add("hidden");
+      setLoading(true, "Running LangGraph agent...");
+
+      const payload = {
+        role: document.getElementById("role").value.trim(),
+        location: document.getElementById("location").value.trim(),
+        seniority: document.getElementById("seniority").value.trim() || null,
+        work_mode: document.getElementById("workMode").value || null,
+        currency: document.getElementById("currency").value.trim() || null,
+        user_id: document.getElementById("userId").value.trim() || "default_csm",
+        require_plan_approval: document.getElementById("approvePlan").checked
+      };
+
+      try {
+        const res = await fetch("/api/runs", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || "Request failed");
+        handleRunResponse(data);
+      } catch (err) {
+        showError(err.message);
+        setLoading(false, "");
+      }
+    });
+
+    function handleRunResponse(data) {
+      currentThreadId = data.thread_id;
+      refreshPreferences();
+      if (data.status === "interrupted") {
+        setLoading(false, "Paused on LangGraph interrupt() — waiting for human input.");
+        renderPause(data.interrupt_payload || {});
+      } else {
+        setLoading(false, `Completed (thread ${data.thread_id.slice(0, 8)}).`);
+        document.getElementById("pauseCard").classList.add("hidden");
+        latestBriefData = data;
+        renderBrief(data.brief, data.brief_markdown);
+      }
+    }
+
+    function renderPause(payload) {
+      const card = document.getElementById("pauseCard");
+      card.classList.remove("hidden");
+
+      if (payload.kind === "plan_approval") {
+        const p = payload.search_plan || {};
+        card.innerHTML = `
+          <h3>Review & Approve Search Plan (HITL Interrupt)</h3>
+          <p class="status-text">${escapeHtml(p.rationale || payload.message || "")}</p>
+          <div class="grid">
+            <div><label>Primary Title</label><input id="planTitle" value="${escapeHtml(p.primary_title)}" /></div>
+            <div><label>Location</label><input id="planLocation" value="${escapeHtml(p.location)}" /></div>
+            <div><label>Country Code</label><input id="planCountry" value="${escapeHtml(p.country_code)}" /></div>
+            <div><label>Max Days Old</label><input id="planDays" type="number" value="${escapeHtml(p.max_days_old)}" /></div>
+            <div><label>Target Postings</label><input id="planTarget" type="number" value="${escapeHtml(p.target_postings)}" /></div>
+          </div>
+          <div class="actions">
+            <button type="button" class="primary" onclick="submitPlanApproval()">Approve & Fetch Postings</button>
+          </div>
+        `;
+      } else {
+        const qs = (payload.questions || []).map(q => `<li>${escapeHtml(q)}</li>`).join("");
+        card.innerHTML = `
+          <h3>Clarification Needed (HITL Interrupt)</h3>
+          <p class="status-text">${escapeHtml(payload.reason || "")}</p>
+          <ol>${qs}</ol>
+          <label for="clarifyAnswer">Your Answer</label>
+          <textarea id="clarifyAnswer" placeholder="e.g. Backend Software Engineer in Austin, Texas (Senior, Hybrid)"></textarea>
+          <div class="actions">
+            <button type="button" class="primary" onclick="submitClarification()">Resume Graph</button>
+          </div>
+        `;
+      }
+    }
+
+    async function resumeThread(resumeValue) {
+      showError(null);
+      setLoading(true, "Resuming paused graph via Command(resume=...)...");
+      try {
+        const res = await fetch(`/api/runs/${encodeURIComponent(currentThreadId)}/resume`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ resume_value: resumeValue })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || "Resume failed");
+        handleRunResponse(data);
+      } catch (err) {
+        showError(err.message);
+        setLoading(false, "");
+      }
+    }
+
+    function submitClarification() {
+      const val = document.getElementById("clarifyAnswer").value.trim();
+      resumeThread(val);
+    }
+
+    function submitPlanApproval() {
+      resumeThread({
+        approved: true,
+        edits: {
+          primary_title: document.getElementById("planTitle").value.trim(),
+          location: document.getElementById("planLocation").value.trim(),
+          country_code: document.getElementById("planCountry").value.trim().toLowerCase(),
+          max_days_old: Number(document.getElementById("planDays").value) || 30,
+          target_postings: Number(document.getElementById("planTarget").value) || 100
+        }
+      });
+    }
+
+    function outlookClass(rating) {
+      const r = (rating || "").toLowerCase();
+      if (r.includes("favourable")) return "outlook-favourable";
+      if (r.includes("hard")) return "outlook-hard-to-fill";
+      return "outlook-competitive";
+    }
+
+    function badgeClass(conf) {
+      const c = (conf || "").toLowerCase();
+      if (c === "high") return "badge-high";
+      if (c === "medium") return "badge-medium";
+      return "badge-low";
+    }
+
+    function formatMoney(v, cur) {
+      if (v === null || v === undefined) return "N/A";
+      return `${escapeHtml(cur)} ${Math.round(v).toLocaleString()}`;
+    }
+
+    function downloadText(filename, text, mime) {
+      const blob = new Blob([text], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function renderBrief(brief, markdown) {
+      if (!brief) return;
+      const sec = document.getElementById("briefSection");
+      sec.classList.remove("hidden");
+
+      const comp = brief.metrics.compensation;
+      const medianStr = formatMoney(comp.median_annual, comp.currency);
+      const iqrStr = comp.q1_25th_annual !== null
+        ? `${formatMoney(comp.q1_25th_annual, comp.currency)} – ${formatMoney(comp.q3_75th_annual, comp.currency)}`
+        : "N/A";
+
+      const insightsHtml = brief.insights.map(ins => `
+        <div class="insight-item">
+          <span class="badge ${badgeClass(ins.confidence)}">${escapeHtml(ins.confidence)} · ${ins.supporting_postings} postings</span>
+          <strong> ${escapeHtml(ins.category.replace("_", " ").toUpperCase())}:</strong>
+          ${escapeHtml(ins.finding)}
+          <div class="status-text">${escapeHtml(ins.confidence_rationale)}</div>
+        </div>
+      `).join("");
+
+      const maxSkill = Math.max(...(brief.metrics.top_skills.map(s => s.postings)), 1);
+      const skillsHtml = brief.metrics.top_skills.slice(0, 10).map(sk => `
+        <div class="skill-row">
+          <div class="skill-name">${escapeHtml(sk.skill)}</div>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" style="width:${Math.round((sk.postings / maxSkill) * 100)}%"></div></div>
+          <div>${sk.postings} (${sk.share_pct}%)</div>
+        </div>
+      `).join("") || "<p class='status-text'>No recurring skills extracted.</p>";
+
+      const employersHtml = brief.metrics.top_employers.length
+        ? brief.metrics.top_employers.map(e => `${escapeHtml(e.company)} (${e.postings})`).join(", ")
+        : "No named employers identified.";
+
+      const notes = brief.run_notes;
+      const qaHtml = (notes.questions_asked || []).map(qa => `
+        <li>Q: ${qa.questions.map(escapeHtml).join(" / ")}<br/>A: ${escapeHtml(qa.answer)}</li>
+      `).join("");
+
+      sec.innerHTML = `
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+            <div>
+              <h2 style="margin:0;">${escapeHtml(brief.role)} — ${escapeHtml(brief.location)}</h2>
+              <p class="status-text" style="margin:4px 0 0;">${escapeHtml(brief.hiring_outlook.one_line_reason)}</p>
+            </div>
+            <span class="badge ${outlookClass(brief.hiring_outlook.rating)}" style="font-size:0.95rem;padding:6px 14px;">
+              ${escapeHtml(brief.hiring_outlook.rating)}
+            </span>
+          </div>
+          <p style="margin-top:14px;">${escapeHtml(brief.summary)}</p>
+          <div class="kpi-grid">
+            <div class="kpi"><div class="kpi-label">Relevant Postings</div><div class="kpi-val">${brief.metrics.relevant_postings}</div></div>
+            <div class="kpi"><div class="kpi-label">Median Annual Pay</div><div class="kpi-val">${medianStr}</div></div>
+            <div class="kpi"><div class="kpi-label">Middle 50% (Q1–Q3)</div><div class="kpi-val" style="font-size:0.98rem;">${iqrStr}</div></div>
+            <div class="kpi"><div class="kpi-label">Pay Disclosed Share</div><div class="kpi-val">${comp.disclosed_share_pct}% (${comp.disclosed_count})</div></div>
+          </div>
+          <div class="actions">
+            <button type="button" class="secondary" onclick='downloadText("market_brief.json", JSON.stringify(latestBriefData.brief, null, 2), "application/json")'>Download JSON</button>
+            <button type="button" class="secondary" onclick='downloadText("market_brief.md", latestBriefData.brief_markdown, "text/markdown")'>Download Markdown</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-top:0;">Evidence-Backed Insights</h3>
+          ${insightsHtml}
+        </div>
+
+        <div class="card">
+          <h3 style="margin-top:0;">CSM Recommendations</h3>
+          <p><strong>Suggested Title:</strong> ${escapeHtml(brief.recommendations.suggested_job_title)}</p>
+          <p><strong>Target Salary Band:</strong> ${escapeHtml(brief.recommendations.salary_band)}</p>
+          <p><strong>Top Skills to Lead JD:</strong> ${brief.recommendations.top_skills_to_lead.map(escapeHtml).join(", ")}</p>
+          <p><strong>Strategy Note:</strong> ${escapeHtml(brief.recommendations.hiring_strategy_note)}</p>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-top:0;">Top Requested Skills & Employers</h3>
+          ${skillsHtml}
+          <p style="margin-top:14px;"><strong>Top Hiring Employers:</strong> ${employersHtml}</p>
+        </div>
+
+        <div class="card">
+          <details>
+            <summary style="cursor:pointer;font-weight:700;">Run Notes & Audit Trail (${notes.postings_fetched_raw} raw → ${notes.postings_deduplicated} deduped → ${notes.postings_analysed} analysed)</summary>
+            <ul>
+              <li>Search broadening retries: ${notes.search_retries_used}</li>
+              ${(notes.broadening_steps || []).map(s => `<li>Broadening: ${escapeHtml(s)}</li>`).join("")}
+              ${qaHtml}
+              ${(notes.assumptions || []).map(a => `<li>Assumption: ${escapeHtml(a)}</li>`).join("")}
+              ${(notes.warnings || []).map(w => `<li>Warning: ${escapeHtml(w)}</li>`).join("")}
+              <li>Model used: ${escapeHtml(notes.model_used)}</li>
+            </ul>
+          </details>
+        </div>
+      `;
+    }
+  </script>
+</body>
+</html>

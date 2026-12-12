@@ -1,0 +1,37 @@
+{
+  "input": {
+    "role": "Engineer",
+    "location": "Texas",
+    "seniority": null,
+    "work_mode": null,
+    "currency": null,
+    "user_id": "default_csm",
+    "require_plan_approval": false
+  },
+  "thread_id": "79eba03c-55d5-4629-94cf-3f76640dd9af",
+  "interrupts_and_answers": [
+    {
+      "interrupt": {
+        "kind": "clarification",
+        "reason": "The role 'Engineer' is too generic without a specific discipline, and 'Texas' is too broad as a location without a specific city or remote specification.",
+        "questions": [
+          "What specific engineering discipline are you hiring for, such as Software, Mechanical, or Civil?",
+          "Which city in Texas is this role located in, or is it open to remote work across the state?",
+          "What level of seniority are you looking for?"
+        ],
+        "current_request": {
+          "role": "Engineer",
+          "location": "Texas",
+          "seniority": null,
+          "work_mode": null,
+          "currency": "USD"
+        }
+      },
+      "resume_value": "Backend Software Engineer in Austin, Texas"
+    }
+  ],
+  "output_files": {
+    "json": "samples/ambiguous_engineer_texas.json",
+    "markdown": "samples/ambiguous_engineer_texas.md"
+  }
+}

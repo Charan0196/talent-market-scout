@@ -1,0 +1,200 @@
+{
+  "role": "Backend Software Engineer",
+  "location": "Austin, Texas",
+  "seniority": null,
+  "work_mode": null,
+  "currency": "USD",
+  "summary": "The talent market for Backend Software Engineers in Austin, Texas shows moderate demand with 18 relevant postings and a median annual salary of USD 170,425. Java emerges as the leading technical skill priority among employers.",
+  "insights": [
+    {
+      "category": "demand",
+      "finding": "There are 18 relevant postings for Backend Software Engineers in Austin, indicating a steady flow of active hiring.",
+      "confidence": "Medium",
+      "supporting_postings": 18,
+      "confidence_rationale": "Confidence is Medium because 18 relevant postings fall within the 10-29 threshold."
+    },
+    {
+      "category": "compensation",
+      "finding": "Employer-disclosed salaries are available for 6 postings, with a median annual salary of USD 170,425 and a range spanning from USD 110,000 to USD 225,100.",
+      "confidence": "Medium",
+      "supporting_postings": 6,
+      "confidence_rationale": "Confidence is Medium because 6 disclosed salaries fall within the 5-14 threshold."
+    },
+    {
+      "category": "skills",
+      "finding": "Java is the most frequently requested skill, appearing in 3 postings, followed by Python, .NET Core, and SQL.",
+      "confidence": "Low",
+      "supporting_postings": 7,
+      "confidence_rationale": "Confidence is Low because skill counts are under 10 postings."
+    },
+    {
+      "category": "market_dynamics",
+      "finding": "Recent hiring velocity is strong, with 10 out of 18 postings published within the last 7 days.",
+      "confidence": "Medium",
+      "supporting_postings": 18,
+      "confidence_rationale": "Confidence is Medium based on the total relevant posting count of 18 supporting overall market activity."
+    }
+  ],
+  "recommendations": {
+    "suggested_job_title": "Backend Software Engineer",
+    "salary_band": "USD 128,125 - USD 178,337.50 (Q1 to Q3 range)",
+    "top_skills_to_lead": [
+      "Java",
+      "Python",
+      ".NET Core",
+      "ASP.NET",
+      "SQL",
+      "C#",
+      ".NET",
+      "JVM"
+    ],
+    "hiring_strategy_note": "Highlight competitive compensation and core backend tech stacks like Java in ad copy to capture active talent quickly."
+  },
+  "hiring_outlook": {
+    "rating": "Competitive",
+    "one_line_reason": "Active hiring across multiple employers with moderate posting volume requires clear salary transparency and targeted skill requirements."
+  },
+  "metrics": {
+    "total_fetched_deduped": 18,
+    "relevant_postings": 18,
+    "filtered_irrelevant": 0,
+    "postings_with_skills": 7,
+    "recency": {
+      "last_7_days": 10,
+      "days_8_to_14": 1,
+      "days_15_to_30": 7,
+      "older_than_30_days": 0,
+      "unknown_date": 0
+    },
+    "top_employers": [
+      {
+        "company": "Charles Schwab",
+        "postings": 2
+      },
+      {
+        "company": "Coinbase",
+        "postings": 2
+      },
+      {
+        "company": "Trend Micro",
+        "postings": 2
+      },
+      {
+        "company": "Fathom Management LLC",
+        "postings": 2
+      },
+      {
+        "company": "Oracle",
+        "postings": 2
+      },
+      {
+        "company": "Self Financial",
+        "postings": 1
+      },
+      {
+        "company": "Base Power Company",
+        "postings": 1
+      },
+      {
+        "company": "PayPal",
+        "postings": 1
+      }
+    ],
+    "compensation": {
+      "currency": "USD",
+      "period": "annual",
+      "total_relevant_postings": 18,
+      "disclosed_count": 6,
+      "disclosed_share_pct": 33.3,
+      "predicted_only_count": 12,
+      "missing_count": 0,
+      "min_annual": 110000.0,
+      "q1_25th_annual": 128125.0,
+      "median_annual": 170425.0,
+      "q3_75th_annual": 178337.5,
+      "max_annual": 225100.0,
+      "includes_predicted_in_stats": false,
+      "fx_assumptions": []
+    },
+    "top_skills": [
+      {
+        "skill": "Java",
+        "postings": 3,
+        "share_pct": 16.7
+      },
+      {
+        "skill": "Python",
+        "postings": 1,
+        "share_pct": 5.6
+      },
+      {
+        "skill": ".NET Core",
+        "postings": 1,
+        "share_pct": 5.6
+      },
+      {
+        "skill": "ASP.NET",
+        "postings": 1,
+        "share_pct": 5.6
+      },
+      {
+        "skill": "SQL",
+        "postings": 1,
+        "share_pct": 5.6
+      },
+      {
+        "skill": "C#",
+        "postings": 1,
+        "share_pct": 5.6
+      },
+      {
+        "skill": ".NET",
+        "postings": 1,
+        "share_pct": 5.6
+      },
+      {
+        "skill": "JVM",
+        "postings": 1,
+        "share_pct": 5.6
+      },
+      {
+        "skill": "Node.js",
+        "postings": 1,
+        "share_pct": 5.6
+      },
+      {
+        "skill": "Angular",
+        "postings": 1,
+        "share_pct": 5.6
+      }
+    ]
+  },
+  "run_notes": {
+    "questions_asked": [
+      {
+        "questions": [
+          "What specific engineering discipline are you hiring for, such as Software, Mechanical, or Civil?",
+          "Which city in Texas is this role located in, or is it open to remote work across the state?",
+          "What level of seniority are you looking for?"
+        ],
+        "answer": "Backend Software Engineer in Austin, Texas",
+        "assumptions": []
+      }
+    ],
+    "postings_fetched_raw": 18,
+    "postings_deduplicated": 18,
+    "postings_analysed": 18,
+    "search_retries_used": 0,
+    "broadening_steps": [],
+    "assumptions": [
+      "Defaulted reporting currency to 'USD' based on market 'us'.",
+      "Defaulted reporting currency to 'USD' based on market 'us'."
+    ],
+    "warnings": [],
+    "confidence_thresholds": {
+      "demand_and_skills": "High >= 30 relevant postings; Medium 10-29 relevant postings; Low < 10 relevant postings.",
+      "compensation": "High >= 15 employer-disclosed salaries; Medium 5-14 employer-disclosed salaries; Low < 5 disclosed salaries or predicted-only estimates."
+    },
+    "model_used": "gemini-3.5-flash-lite"
+  }
+}
