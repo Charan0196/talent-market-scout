@@ -8,7 +8,7 @@
     "user_id": "default_csm",
     "require_plan_approval": false
   },
-  "thread_id": "3dc1d0e0-d2fa-4b62-84ef-958e5ba09842",
+  "thread_id": "962d066e-35f7-4f33-8504-f3b4877cfd31",
   "interrupts_and_answers": [],
   "output_files": {
     "json": "samples/clear_data_analyst_bangalore.json",

@@ -6,6 +6,7 @@ import pytest
 
 from talent_scout.normalization import (
     annualize_salary,
+    build_evidence_postings,
     canonicalize_skill,
     compute_merged_metrics,
     convert_currency,
@@ -211,3 +212,59 @@ def test_fallback_extract_batch_detects_core_skills_without_llm():
     extracted = fallback_extract_batch(postings)
     assert len(extracted) == 1
     assert {"SQL", "Python", "Power BI", "PostgreSQL", "AWS"}.issubset(set(extracted[0].skills))
+
+
+def test_build_evidence_postings_traces_disclosed_predicted_and_undisclosed():
+    postings = [
+        JobPosting(
+            id="e1",
+            title="Data Analyst",
+            company="Acme",
+            location="Bangalore",
+            created="2026-12-10T00:00:00Z",
+            salary_min=800000,
+            salary_max=1000000,
+            salary_is_predicted=False,
+            redirect_url="https://example.com/e1",
+            country_code="in",
+        ),
+        JobPosting(
+            id="e2",
+            title="BI Analyst",
+            company="Beta",
+            location="Bangalore",
+            created="2026-12-09T00:00:00Z",
+            salary_min=900000,
+            salary_max=900000,
+            salary_is_predicted=True,
+            redirect_url="https://example.com/e2",
+            country_code="in",
+        ),
+        JobPosting(
+            id="e3",
+            title="Irrelevant Manager",
+            company="Gamma",
+            location="Bangalore",
+            country_code="in",
+        ),
+    ]
+    batch = BatchAnalysis(
+        batch_index=0,
+        posting_count=3,
+        extractions=[
+            PostingExtraction(posting_id="e1", is_relevant=True, skills=["SQL", "Postgres"]),
+            PostingExtraction(posting_id="e2", is_relevant=True, skills=[]),
+            PostingExtraction(posting_id="e3", is_relevant=False, skills=[]),
+        ],
+    )
+
+    evidence = build_evidence_postings(postings, [batch], target_currency="INR")
+    assert len(evidence) == 2
+    assert evidence[0].posting_id == "e1"
+    assert evidence[0].salary_status == "disclosed"
+    assert "800,000" in evidence[0].salary_display
+    assert evidence[0].redirect_url == "https://example.com/e1"
+    assert evidence[0].extracted_skills == ["SQL", "PostgreSQL"]
+    assert evidence[1].posting_id == "e2"
+    assert evidence[1].salary_status == "predicted"
+    assert "predicted" in evidence[1].salary_display.lower()

@@ -504,6 +504,23 @@
         <li>Q: ${qa.questions.map(escapeHtml).join(" / ")}<br/>A: ${escapeHtml(qa.answer)}</li>
       `).join("");
 
+      const evidenceRows = (brief.source_postings || []).slice(0, 50).map(sp => {
+        const safeUrl = sp.redirect_url && /^https?:\/\//i.test(sp.redirect_url) ? sp.redirect_url : null;
+        const linkCell = safeUrl
+          ? `<a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer">View</a>`
+          : "N/A";
+        const dateStr = escapeHtml((sp.posted_at || "Unknown").slice(0, 10));
+        return `<tr>
+          <td><code>${escapeHtml(sp.posting_id)}</code></td>
+          <td>${escapeHtml(sp.title)}</td>
+          <td>${escapeHtml(sp.employer)}</td>
+          <td>${escapeHtml(sp.location)}</td>
+          <td>${dateStr}</td>
+          <td>${escapeHtml(sp.salary_display)}</td>
+          <td>${linkCell}</td>
+        </tr>`;
+      }).join("");
+
       sec.innerHTML = `
         <div class="card">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
@@ -545,6 +562,22 @@
           <h3 style="margin-top:0;">Top Requested Skills & Employers</h3>
           ${skillsHtml}
           <p style="margin-top:14px;"><strong>Top Hiring Employers:</strong> ${employersHtml}</p>
+        </div>
+
+        <div class="card">
+          <details>
+            <summary style="cursor:pointer;font-weight:700;">Source Postings Evidence (${(brief.source_postings || []).length} postings)</summary>
+            <div style="overflow-x:auto;margin-top:10px;">
+              <table style="width:100%;border-collapse:collapse;font-size:0.84rem;text-align:left;">
+                <thead>
+                  <tr style="border-bottom:1px solid var(--border);">
+                    <th>ID</th><th>Title</th><th>Employer</th><th>Location</th><th>Date</th><th>Salary</th><th>Link</th>
+                  </tr>
+                </thead>
+                <tbody>${evidenceRows}</tbody>
+              </table>
+            </div>
+          </details>
         </div>
 
         <div class="card">

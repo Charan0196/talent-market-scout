@@ -12,6 +12,7 @@ from talent_scout.schemas import (
     CompensationStats,
     ConfidenceLevel,
     EmployerCount,
+    EvidencePosting,
     JobPosting,
     MergedMarketMetrics,
     PostingExtraction,
@@ -61,8 +62,12 @@ USD_PER_UNIT: dict[str, float] = {
 }
 
 CONFIDENCE_THRESHOLDS_DESCRIPTION: dict[str, str] = {
-    "demand_and_skills": (
+    "demand": (
         "High >= 30 relevant postings; Medium 10-29 relevant postings; Low < 10 relevant postings."
+    ),
+    "skills": (
+        "High >= 30 postings with extracted skills; Medium 10-29 postings with extracted skills; "
+        "Low < 10 postings with extracted skills."
     ),
     "compensation": (
         "High >= 15 employer-disclosed salaries; Medium 5-14 employer-disclosed salaries; "
@@ -477,6 +482,85 @@ def _parse_created_datetime(created: str | None) -> datetime | None:
         return None
 
 
+def _resolve_posting_pay(
+    posting: JobPosting,
+    ext: PostingExtraction | None,
+    target_currency: str,
+) -> tuple[str, float | None, float | None, list[str]]:
+    """Resolve normalized annual pay for one posting.
+
+    Returns (status, low_converted, high_converted, assumptions) where status is
+    'disclosed', 'predicted', or 'undisclosed'.
+    """
+    notes: list[str] = []
+    src_currency = COUNTRY_DEFAULT_CURRENCY.get(posting.country_code.lower(), "USD")
+    api_min = posting.salary_min
+    api_max = posting.salary_max
+    has_api_salary = (api_min is not None and math.isfinite(api_min) and api_min > 0) or (
+        api_max is not None and math.isfinite(api_max) and api_max > 0
+    )
+
+    def _convert_pair(
+        low_raw: float | None,
+        high_raw: float | None,
+        period: SalaryPeriod | None,
+        cur: str,
+        hourly_note: str,
+    ) -> tuple[float | None, float | None]:
+        low_ann, low_inf = annualize_salary(low_raw, period, cur)
+        high_ann, high_inf = annualize_salary(high_raw, period, cur)
+        low_conv, fx1 = convert_currency(low_ann, cur, target_currency)
+        high_conv, fx2 = convert_currency(high_ann, cur, target_currency)
+        if low_inf or high_inf or period == "hourly":
+            notes.append(hourly_note)
+        for fx in (fx1, fx2):
+            if fx:
+                notes.append(fx)
+        return low_conv, high_conv
+
+    if has_api_salary and not posting.salary_is_predicted:
+        low_raw = api_min if (api_min and api_min > 0) else api_max
+        high_raw = api_max if (api_max and api_max > 0) else api_min
+        low_conv, high_conv = _convert_pair(
+            low_raw,
+            high_raw,
+            None,
+            src_currency,
+            "Annualized sub-300 salary values assuming 2,080 hours/year.",
+        )
+        if low_conv is not None and high_conv is not None:
+            return "disclosed", min(low_conv, high_conv), max(low_conv, high_conv), notes
+
+    if ext and (ext.text_salary_min or ext.text_salary_max):
+        t_cur = (ext.text_salary_currency or src_currency).upper()
+        low_raw = ext.text_salary_min or ext.text_salary_max
+        high_raw = ext.text_salary_max or ext.text_salary_min
+        low_conv, high_conv = _convert_pair(
+            low_raw,
+            high_raw,
+            ext.text_salary_period,
+            t_cur,
+            "Annualized hourly/periodic text-extracted compensation to annual equivalent.",
+        )
+        if low_conv is not None and high_conv is not None:
+            return "disclosed", min(low_conv, high_conv), max(low_conv, high_conv), notes
+
+    if has_api_salary and posting.salary_is_predicted:
+        low_raw = api_min if (api_min and api_min > 0) else api_max
+        high_raw = api_max if (api_max and api_max > 0) else api_min
+        low_conv, high_conv = _convert_pair(
+            low_raw,
+            high_raw,
+            None,
+            src_currency,
+            "Annualized sub-300 salary values assuming 2,080 hours/year.",
+        )
+        if low_conv is not None and high_conv is not None:
+            return "predicted", min(low_conv, high_conv), max(low_conv, high_conv), notes
+
+    return "undisclosed", None, None, notes
+
+
 def compute_merged_metrics(
     postings: list[JobPosting],
     batches: list[BatchAnalysis],
@@ -542,76 +626,19 @@ def compute_merged_metrics(
             for skill in unique_skills:
                 skill_counter[skill] += 1
 
-        # Resolve pay: prefer employer-disclosed Adzuna pay, then text-extracted pay,
-        # and keep Adzuna predicted estimates strictly separate.
-        src_currency = COUNTRY_DEFAULT_CURRENCY.get(posting.country_code.lower(), "USD")
-        api_min = posting.salary_min
-        api_max = posting.salary_max
-        has_api_salary = (api_min is not None and math.isfinite(api_min) and api_min > 0) or (
-            api_max is not None and math.isfinite(api_max) and api_max > 0
+        pay_status, low_conv, high_conv, pay_notes = _resolve_posting_pay(
+            posting, ext, target_currency
         )
-
-        used_disclosed = False
-        used_predicted = False
-
-        if has_api_salary and not posting.salary_is_predicted:
-            low_raw = api_min if (api_min and api_min > 0) else api_max
-            high_raw = api_max if (api_max and api_max > 0) else api_min
-            low_ann, low_inf = annualize_salary(low_raw, None, src_currency)
-            high_ann, high_inf = annualize_salary(high_raw, None, src_currency)
-            low_conv, fx1 = convert_currency(low_ann, src_currency, target_currency)
-            high_conv, fx2 = convert_currency(high_ann, src_currency, target_currency)
-            if low_inf or high_inf:
-                fx_assumptions_set.add(
-                    "Annualized sub-300 salary values assuming 2,080 hours/year."
-                )
-            for fx in (fx1, fx2):
-                if fx:
-                    fx_assumptions_set.add(fx)
-            if low_conv is not None and high_conv is not None:
-                disclosed_midpoints.append(round((low_conv + high_conv) / 2.0, 2))
-                disclosed_bounds.extend([min(low_conv, high_conv), max(low_conv, high_conv)])
-                disclosed_count += 1
-                used_disclosed = True
-
-        if not used_disclosed and ext and (ext.text_salary_min or ext.text_salary_max):
-            t_cur = (ext.text_salary_currency or src_currency).upper()
-            low_raw = ext.text_salary_min or ext.text_salary_max
-            high_raw = ext.text_salary_max or ext.text_salary_min
-            low_ann, low_inf = annualize_salary(low_raw, ext.text_salary_period, t_cur)
-            high_ann, high_inf = annualize_salary(high_raw, ext.text_salary_period, t_cur)
-            low_conv, fx1 = convert_currency(low_ann, t_cur, target_currency)
-            high_conv, fx2 = convert_currency(high_ann, t_cur, target_currency)
-            if low_inf or high_inf or ext.text_salary_period == "hourly":
-                fx_assumptions_set.add(
-                    "Annualized hourly/periodic text-extracted compensation to annual equivalent."
-                )
-            for fx in (fx1, fx2):
-                if fx:
-                    fx_assumptions_set.add(fx)
-            if low_conv is not None and high_conv is not None:
-                disclosed_midpoints.append(round((low_conv + high_conv) / 2.0, 2))
-                disclosed_bounds.extend([min(low_conv, high_conv), max(low_conv, high_conv)])
-                disclosed_count += 1
-                used_disclosed = True
-
-        if not used_disclosed and has_api_salary and posting.salary_is_predicted:
-            low_raw = api_min if (api_min and api_min > 0) else api_max
-            high_raw = api_max if (api_max and api_max > 0) else api_min
-            low_ann, _ = annualize_salary(low_raw, None, src_currency)
-            high_ann, _ = annualize_salary(high_raw, None, src_currency)
-            low_conv, fx1 = convert_currency(low_ann, src_currency, target_currency)
-            high_conv, fx2 = convert_currency(high_ann, src_currency, target_currency)
-            for fx in (fx1, fx2):
-                if fx:
-                    fx_assumptions_set.add(fx)
-            if low_conv is not None and high_conv is not None:
-                predicted_midpoints.append(round((low_conv + high_conv) / 2.0, 2))
-                predicted_bounds.extend([min(low_conv, high_conv), max(low_conv, high_conv)])
-                predicted_only_count += 1
-                used_predicted = True
-
-        if not used_disclosed and not used_predicted:
+        fx_assumptions_set.update(pay_notes)
+        if pay_status == "disclosed" and low_conv is not None and high_conv is not None:
+            disclosed_midpoints.append(round((low_conv + high_conv) / 2.0, 2))
+            disclosed_bounds.extend([low_conv, high_conv])
+            disclosed_count += 1
+        elif pay_status == "predicted" and low_conv is not None and high_conv is not None:
+            predicted_midpoints.append(round((low_conv + high_conv) / 2.0, 2))
+            predicted_bounds.extend([low_conv, high_conv])
+            predicted_only_count += 1
+        else:
             missing_count += 1
 
     total_rel = len(relevant_postings)
@@ -672,6 +699,87 @@ def compute_merged_metrics(
     )
 
 
+def _format_evidence_salary(
+    status: str,
+    low: float | None,
+    high: float | None,
+    currency: str,
+) -> str:
+    if status == "undisclosed" or low is None or high is None:
+        return "Not disclosed"
+    cur = currency.upper()
+    tag = "disclosed" if status == "disclosed" else "Adzuna predicted"
+    if round(low) == round(high):
+        return f"{cur} {round(low):,} / year ({tag})"
+    return f"{cur} {round(low):,} – {round(high):,} / year ({tag})"
+
+
+def build_evidence_postings(
+    postings: list[JobPosting],
+    batches: list[BatchAnalysis],
+    target_currency: str,
+) -> list[EvidencePosting]:
+    """Build traceable posting-level evidence records for all relevant postings."""
+    extraction_by_id: dict[str, PostingExtraction] = {}
+    for batch in batches:
+        for ext in batch.extractions:
+            extraction_by_id[ext.posting_id] = ext
+
+    evidence: list[EvidencePosting] = []
+    for posting in postings:
+        ext = extraction_by_id.get(posting.id)
+        if ext is not None and not ext.is_relevant:
+            continue
+
+        pay_status, low_conv, high_conv, _ = _resolve_posting_pay(
+            posting, ext, target_currency
+        )
+        skills: list[str] = []
+        if ext and ext.skills:
+            seen: set[str] = set()
+            for raw_sk in ext.skills:
+                canon = canonicalize_skill(raw_sk)
+                if canon and canon not in seen:
+                    seen.add(canon)
+                    skills.append(canon)
+
+        evidence.append(
+            EvidencePosting(
+                posting_id=posting.id,
+                title=posting.title,
+                employer=posting.company,
+                location=posting.location,
+                posted_at=posting.created,
+                salary_display=_format_evidence_salary(
+                    pay_status, low_conv, high_conv, target_currency
+                ),
+                salary_status=pay_status,
+                redirect_url=posting.redirect_url,
+                extracted_skills=skills,
+            )
+        )
+    return evidence
+
+
+def compute_confidence_level(
+    category: str,
+    supporting_postings: int,
+    includes_predicted_only: bool = False,
+) -> ConfidenceLevel:
+    """Determine exact confidence tier from documented evidence thresholds."""
+    if category == "compensation":
+        if includes_predicted_only or supporting_postings < 5:
+            return "Low"
+        if supporting_postings < 15:
+            return "Medium"
+        return "High"
+    if supporting_postings < 10:
+        return "Low"
+    if supporting_postings < 30:
+        return "Medium"
+    return "High"
+
+
 def enforce_confidence_level(
     proposed: ConfidenceLevel,
     category: str,
@@ -680,21 +788,7 @@ def enforce_confidence_level(
 ) -> ConfidenceLevel:
     """Cap confidence tags against documented evidence thresholds so findings never overclaim."""
     rank = {"Low": 0, "Medium": 1, "High": 2}
-    if category == "compensation":
-        if includes_predicted_only or supporting_postings < 5:
-            max_allowed: ConfidenceLevel = "Low"
-        elif supporting_postings < 15:
-            max_allowed = "Medium"
-        else:
-            max_allowed = "High"
-    else:
-        if supporting_postings < 10:
-            max_allowed = "Low"
-        elif supporting_postings < 30:
-            max_allowed = "Medium"
-        else:
-            max_allowed = "High"
-
+    max_allowed = compute_confidence_level(category, supporting_postings, includes_predicted_only)
     return proposed if rank[proposed] <= rank[max_allowed] else max_allowed
 
 

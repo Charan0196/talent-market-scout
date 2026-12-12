@@ -185,7 +185,9 @@ def test_web_app_serves_ui_and_handles_clear_run():
     data = resp.json()
     assert data["status"] == "completed"
     assert data["brief"]["currency"] == "USD"
+    assert len(data["brief"]["source_postings"]) == 10
     assert "Talent Market Brief" in data["brief_markdown"]
+    assert "## Source Postings Evidence" in data["brief_markdown"]
 
     prefs = client.get("/api/preferences/u_web")
     assert prefs.status_code == 200

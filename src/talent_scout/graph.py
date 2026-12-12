@@ -23,6 +23,8 @@ from talent_scout.formatting import format_money, render_brief_markdown
 from talent_scout.llm import ResilientLLMClient
 from talent_scout.normalization import (
     CONFIDENCE_THRESHOLDS_DESCRIPTION,
+    build_evidence_postings,
+    compute_confidence_level,
     compute_merged_metrics,
     deduplicate_postings,
     enforce_confidence_level,
@@ -263,7 +265,7 @@ def _build_fallback_brief_draft(
             finding=f"Identified {rel} relevant postings ({metrics.recency.last_7_days} posted in the last 7 days).",
             confidence=enforce_confidence_level("High", "demand", rel),
             supporting_postings=rel,
-            confidence_rationale=CONFIDENCE_THRESHOLDS_DESCRIPTION["demand_and_skills"],
+            confidence_rationale=CONFIDENCE_THRESHOLDS_DESCRIPTION["demand"],
         ),
         MarketInsight(
             category="compensation",
@@ -289,7 +291,7 @@ def _build_fallback_brief_draft(
             ),
             confidence=enforce_confidence_level("High", "skills", metrics.postings_with_skills),
             supporting_postings=metrics.postings_with_skills,
-            confidence_rationale=CONFIDENCE_THRESHOLDS_DESCRIPTION["demand_and_skills"],
+            confidence_rationale=CONFIDENCE_THRESHOLDS_DESCRIPTION["skills"],
         ),
     ]
 
@@ -312,6 +314,7 @@ _ALLOWED_CHECKPOINT_TYPES = [
     ("talent_scout.schemas", "ClarificationQA"),
     ("talent_scout.schemas", "SearchPlan"),
     ("talent_scout.schemas", "JobPosting"),
+    ("talent_scout.schemas", "EvidencePosting"),
     ("talent_scout.schemas", "PostingExtraction"),
     ("talent_scout.schemas", "BatchAnalysis"),
     ("talent_scout.schemas", "EmployerCount"),
@@ -943,17 +946,43 @@ def build_scout_graph(
                     ins.supporting_postings or metrics.relevant_postings,
                     metrics.relevant_postings,
                 )
-            enforced = enforce_confidence_level(
-                ins.confidence,
+            exact_tier = compute_confidence_level(
                 ins.category,
                 support,
                 includes_predicted_only=(
                     ins.category == "compensation" and comp.includes_predicted_in_stats
                 ),
             )
-            validated_insights.append(
-                ins.model_copy(update={"confidence": enforced, "supporting_postings": support})
+            rationale = ins.confidence_rationale.strip()
+            has_scratchpad = any(
+                marker in rationale.lower()
+                for marker in ("but wait", "let's check", "let us check", "correct confidence")
             )
+            if exact_tier != ins.confidence or has_scratchpad or not rationale:
+                threshold_key = (
+                    ins.category
+                    if ins.category in CONFIDENCE_THRESHOLDS_DESCRIPTION
+                    else "demand"
+                )
+                rationale = (
+                    f"{exact_tier} confidence based on {support} supporting postings "
+                    f"({CONFIDENCE_THRESHOLDS_DESCRIPTION[threshold_key]})."
+                )
+            validated_insights.append(
+                ins.model_copy(
+                    update={
+                        "confidence": exact_tier,
+                        "supporting_postings": support,
+                        "confidence_rationale": rationale,
+                    }
+                )
+            )
+
+        source_postings = build_evidence_postings(
+            postings=state.get("postings", []),
+            batches=state.get("batch_analyses", []),
+            target_currency=target_currency,
+        )
 
         run_notes = RunNotes(
             questions_asked=list(state.get("clarification_qa", [])),
@@ -962,8 +991,8 @@ def build_scout_graph(
             postings_analysed=metrics.relevant_postings,
             search_retries_used=state.get("retry_count", 0),
             broadening_steps=list(state.get("broadening_history", [])),
-            assumptions=list(state.get("assumptions", [])),
-            warnings=list(state.get("fetch_warnings", [])),
+            assumptions=list(dict.fromkeys(state.get("assumptions", []))),
+            warnings=list(dict.fromkeys(state.get("fetch_warnings", []))),
             confidence_thresholds=CONFIDENCE_THRESHOLDS_DESCRIPTION,
             model_used=model_used,
         )
@@ -980,6 +1009,7 @@ def build_scout_graph(
             hiring_outlook=draft.hiring_outlook,
             metrics=metrics,
             run_notes=run_notes,
+            source_postings=source_postings,
         )
         markdown = render_brief_markdown(brief)
         return {

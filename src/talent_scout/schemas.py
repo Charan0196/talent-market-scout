@@ -285,6 +285,20 @@ class RunNotes(BaseModel):
     model_used: str = ""
 
 
+class EvidencePosting(BaseModel):
+    """Traceable source job posting backing the brief's metrics."""
+
+    posting_id: str
+    title: str
+    employer: str
+    location: str
+    posted_at: str | None = None
+    salary_display: str
+    salary_status: Literal["disclosed", "predicted", "undisclosed"]
+    redirect_url: str | None = None
+    extracted_skills: list[str] = Field(default_factory=list)
+
+
 class MarketBrief(BaseModel):
     """Complete structured Talent Market Brief deliverable."""
 
@@ -299,6 +313,7 @@ class MarketBrief(BaseModel):
     hiring_outlook: HiringOutlook
     metrics: MergedMarketMetrics
     run_notes: RunNotes
+    source_postings: list[EvidencePosting] = Field(default_factory=list)
 
 
 class ScoutState(TypedDict):

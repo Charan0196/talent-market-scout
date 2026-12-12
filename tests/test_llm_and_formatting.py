@@ -11,6 +11,7 @@ from talent_scout.schemas import (
     ClarificationQA,
     CompensationStats,
     EmployerCount,
+    EvidencePosting,
     HiringOutlook,
     MarketBrief,
     MarketInsight,
@@ -155,15 +156,29 @@ def test_render_brief_json_and_markdown_contains_all_sections():
             broadening_steps=[],
             assumptions=["Defaulted reporting currency to INR."],
             warnings=[],
-            confidence_thresholds={"demand_and_skills": "High >= 30"},
+            confidence_thresholds={"demand": "High >= 30"},
             model_used="gemini-3.5-flash",
         ),
+        source_postings=[
+            EvidencePosting(
+                posting_id="job-101",
+                title="Data Analyst",
+                employer="Acme Analytics",
+                location="Bangalore",
+                posted_at="2026-12-10T00:00:00Z",
+                salary_display="INR 800,000 - 1,200,000 / year (disclosed)",
+                salary_status="disclosed",
+                redirect_url="https://example.com/101",
+                extracted_skills=["SQL"],
+            )
+        ],
     )
 
     as_json = render_brief_json(brief)
     parsed = json.loads(as_json)
     assert parsed["role"] == "Data Analyst"
     assert parsed["hiring_outlook"]["rating"] == "Competitive"
+    assert parsed["source_postings"][0]["posting_id"] == "job-101"
 
     md = render_brief_markdown(brief)
     assert "# Talent Market Brief: Data Analyst" in md
@@ -171,4 +186,6 @@ def test_render_brief_json_and_markdown_contains_all_sections():
     assert "[High | 45 postings]" in md
     assert "INR 1,100,000" in md
     assert "SQL" in md
+    assert "## Source Postings Evidence" in md
+    assert "https://example.com/101" in md
     assert "## Run Notes" in md

@@ -229,9 +229,11 @@ def test_clear_request_skips_clarification_and_produces_brief():
     assert "__interrupt__" not in result
     assert result["brief"] is not None
     assert result["brief"].metrics.relevant_postings == 15
+    assert len(result["brief"].source_postings) == 15
     # Verify confidence guard downgraded compensation insight if disclosed_count < 15 (15 >= 15 -> High)
     assert result["brief"].run_notes.questions_asked == []
     assert "Talent Market Brief" in result["brief_markdown"]
+    assert "## Source Postings Evidence" in result["brief_markdown"]
 
 
 def test_ambiguous_request_pauses_with_interrupt_and_resumes():

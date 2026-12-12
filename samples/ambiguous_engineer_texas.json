@@ -2,57 +2,55 @@
   "role": "Backend Software Engineer",
   "location": "Austin, Texas",
   "seniority": null,
-  "work_mode": null,
+  "work_mode": "any",
   "currency": "USD",
-  "summary": "The talent market for Backend Software Engineers in Austin, Texas shows moderate demand with 18 relevant postings and a median annual salary of USD 170,425. Java emerges as the leading technical skill priority among employers.",
+  "summary": "The Austin market for Backend Software Engineers shows moderate active demand with 18 relevant postings, supported by a median disclosed salary of $170,425. Java emerges as the leading core skill across employers like Charles Schwab, Coinbase, and Oracle.",
   "insights": [
     {
       "category": "demand",
-      "finding": "There are 18 relevant postings for Backend Software Engineers in Austin, indicating a steady flow of active hiring.",
+      "finding": "There are 18 relevant postings for Backend Software Engineers in Austin, Texas, reflecting moderate recruitment activity.",
       "confidence": "Medium",
       "supporting_postings": 18,
-      "confidence_rationale": "Confidence is Medium because 18 relevant postings fall within the 10-29 threshold."
+      "confidence_rationale": "With 18 relevant postings, demand falls into the Medium tier of 10-29 relevant postings."
     },
     {
       "category": "compensation",
-      "finding": "Employer-disclosed salaries are available for 6 postings, with a median annual salary of USD 170,425 and a range spanning from USD 110,000 to USD 225,100.",
+      "finding": "Employer-disclosed salaries are available for 6 postings, with a median annual salary of $170,425 and a range spanning from $110,000 to $225,100.",
       "confidence": "Medium",
       "supporting_postings": 6,
-      "confidence_rationale": "Confidence is Medium because 6 disclosed salaries fall within the 5-14 threshold."
+      "confidence_rationale": "With 6 employer-disclosed salaries, compensation confidence sits in the Medium tier of 5-14 disclosed salaries."
     },
     {
       "category": "skills",
-      "finding": "Java is the most frequently requested skill, appearing in 3 postings, followed by Python, .NET Core, and SQL.",
+      "finding": "Java is the most frequently requested skill, appearing in 4 postings, followed by Python, C#, and SQL.",
       "confidence": "Low",
       "supporting_postings": 7,
-      "confidence_rationale": "Confidence is Low because skill counts are under 10 postings."
+      "confidence_rationale": "With 7 postings containing extracted skills, skill confidence is in the Low tier of under 10 postings with extracted skills."
     },
     {
       "category": "market_dynamics",
-      "finding": "Recent hiring velocity is strong, with 10 out of 18 postings published within the last 7 days.",
+      "finding": "A strong recency profile shows 10 out of 18 postings published within the last 7 days, indicating active and immediate hiring needs.",
       "confidence": "Medium",
       "supporting_postings": 18,
-      "confidence_rationale": "Confidence is Medium based on the total relevant posting count of 18 supporting overall market activity."
+      "confidence_rationale": "With 18 relevant postings, market dynamics confidence falls into the Medium tier of 10-29 relevant postings."
     }
   ],
   "recommendations": {
     "suggested_job_title": "Backend Software Engineer",
-    "salary_band": "USD 128,125 - USD 178,337.50 (Q1 to Q3 range)",
+    "salary_band": "$128,125 - $178,337 USD",
     "top_skills_to_lead": [
       "Java",
       "Python",
-      ".NET Core",
-      "ASP.NET",
-      "SQL",
       "C#",
-      ".NET",
-      "JVM"
+      ".NET Core",
+      "SQL",
+      "Node.js"
     ],
-    "hiring_strategy_note": "Highlight competitive compensation and core backend tech stacks like Java in ad copy to capture active talent quickly."
+    "hiring_strategy_note": "Highlight competitive compensation and core Java requirements clearly in ad copy to attract active talent within the Austin market."
   },
   "hiring_outlook": {
     "rating": "Competitive",
-    "one_line_reason": "Active hiring across multiple employers with moderate posting volume requires clear salary transparency and targeted skill requirements."
+    "one_line_reason": "Active hiring across multiple recognized employers with moderate posting volume requires clear salary transparency and targeted skill matching."
   },
   "metrics": {
     "total_fetched_deduped": 18,
@@ -119,11 +117,16 @@
     "top_skills": [
       {
         "skill": "Java",
-        "postings": 3,
-        "share_pct": 16.7
+        "postings": 4,
+        "share_pct": 22.2
       },
       {
         "skill": "Python",
+        "postings": 1,
+        "share_pct": 5.6
+      },
+      {
+        "skill": "C#",
         "postings": 1,
         "share_pct": 5.6
       },
@@ -138,32 +141,22 @@
         "share_pct": 5.6
       },
       {
-        "skill": "SQL",
-        "postings": 1,
-        "share_pct": 5.6
-      },
-      {
-        "skill": "C#",
-        "postings": 1,
-        "share_pct": 5.6
-      },
-      {
         "skill": ".NET",
         "postings": 1,
         "share_pct": 5.6
       },
       {
-        "skill": "JVM",
-        "postings": 1,
-        "share_pct": 5.6
-      },
-      {
-        "skill": "Node.js",
+        "skill": "SQL",
         "postings": 1,
         "share_pct": 5.6
       },
       {
         "skill": "Angular",
+        "postings": 1,
+        "share_pct": 5.6
+      },
+      {
+        "skill": "Node.js",
         "postings": 1,
         "share_pct": 5.6
       }
@@ -173,9 +166,8 @@
     "questions_asked": [
       {
         "questions": [
-          "What specific engineering discipline are you hiring for, such as Software, Mechanical, or Civil?",
-          "Which city in Texas is this role located in, or is it open to remote work across the state?",
-          "What level of seniority are you looking for?"
+          "What specific engineering discipline or title are you looking for (e.g., Software Engineer, Civil Engineer, Mechanical Engineer)?",
+          "What specific city or metro area in Texas is this role located in, or is it open to remote work?"
         ],
         "answer": "Backend Software Engineer in Austin, Texas",
         "assumptions": []
@@ -187,14 +179,233 @@
     "search_retries_used": 0,
     "broadening_steps": [],
     "assumptions": [
-      "Defaulted reporting currency to 'USD' based on market 'us'.",
       "Defaulted reporting currency to 'USD' based on market 'us'."
     ],
     "warnings": [],
     "confidence_thresholds": {
-      "demand_and_skills": "High >= 30 relevant postings; Medium 10-29 relevant postings; Low < 10 relevant postings.",
+      "demand": "High >= 30 relevant postings; Medium 10-29 relevant postings; Low < 10 relevant postings.",
+      "skills": "High >= 30 postings with extracted skills; Medium 10-29 postings with extracted skills; Low < 10 postings with extracted skills.",
       "compensation": "High >= 15 employer-disclosed salaries; Medium 5-14 employer-disclosed salaries; Low < 5 disclosed salaries or predicted-only estimates."
     },
     "model_used": "gemini-3.5-flash-lite"
-  }
+  },
+  "source_postings": [
+    {
+      "posting_id": "5997015107",
+      "title": "Backend Software Engineer",
+      "employer": "Self Financial",
+      "location": "Austin, Travis County",
+      "posted_at": "2026-12-10T01:17:09Z",
+      "salary_display": "USD 155,000 – 180,000 / year (disclosed)",
+      "salary_status": "disclosed",
+      "redirect_url": "https://www.adzuna.com/details/5997015107?utm_medium=api&utm_source=f81df6de",
+      "extracted_skills": []
+    },
+    {
+      "posting_id": "5991299887",
+      "title": "Senior Lead Software Engineer – Java/Backend",
+      "employer": "Charles Schwab",
+      "location": "Bee Cave, Travis County",
+      "posted_at": "2026-12-05T11:11:52Z",
+      "salary_display": "USD 172,782 / year (Adzuna predicted)",
+      "salary_status": "predicted",
+      "redirect_url": "https://www.adzuna.com/land/ad/5991299887?se=zNZfNQb28RG1r5IvzCfirA&utm_medium=api&utm_source=f81df6de&v=99B7704A9EDC575E3E070025EE5F6BB236B24D54",
+      "extracted_skills": [
+        "Java"
+      ]
+    },
+    {
+      "posting_id": "5978026926",
+      "title": "Software Engineer, Backend - Device Analytics",
+      "employer": "Base Power Company",
+      "location": "Austin, Travis County",
+      "posted_at": "2026-11-25T02:23:47Z",
+      "salary_display": "USD 154,443 / year (Adzuna predicted)",
+      "salary_status": "predicted",
+      "redirect_url": "https://www.adzuna.com/details/5978026926?utm_medium=api&utm_source=f81df6de",
+      "extracted_skills": []
+    },
+    {
+      "posting_id": "5981041105",
+      "title": "Staff Software Engineer, Backend Python",
+      "employer": "PayPal",
+      "location": "Austin, Travis County",
+      "posted_at": "2026-11-27T14:19:55Z",
+      "salary_display": "USD 136,515 / year (Adzuna predicted)",
+      "salary_status": "predicted",
+      "redirect_url": "https://www.adzuna.com/details/5981041105?utm_medium=api&utm_source=f81df6de",
+      "extracted_skills": [
+        "Python"
+      ]
+    },
+    {
+      "posting_id": "5989786559",
+      "title": "Senior Lead Software Engineer - Java/Backend",
+      "employer": "Charles Schwab",
+      "location": "Tarrytown, Travis County",
+      "posted_at": "2026-12-04T11:40:21Z",
+      "salary_display": "USD 186,906 / year (Adzuna predicted)",
+      "salary_status": "predicted",
+      "redirect_url": "https://www.adzuna.com/details/5989786559?utm_medium=api&utm_source=f81df6de",
+      "extracted_skills": [
+        "Java"
+      ]
+    },
+    {
+      "posting_id": "5999247465",
+      "title": "Staff Software Engineer Java/Backend/AI/Dispute Platform",
+      "employer": "Visa",
+      "location": "Austin, Travis County",
+      "posted_at": "2026-12-11T03:19:27Z",
+      "salary_display": "USD 133,300 – 213,400 / year (disclosed)",
+      "salary_status": "disclosed",
+      "redirect_url": "https://www.adzuna.com/details/5999247465?utm_medium=api&utm_source=f81df6de",
+      "extracted_skills": [
+        "Java"
+      ]
+    },
+    {
+      "posting_id": "5971847751",
+      "title": "Senior Software Engineer, Financial Integrity",
+      "employer": "Coinbase",
+      "location": "Tarrytown, Travis County",
+      "posted_at": "2026-11-19T11:40:12Z",
+      "salary_display": "USD 162,504 / year (Adzuna predicted)",
+      "salary_status": "predicted",
+      "redirect_url": "https://www.adzuna.com/details/5971847751?utm_medium=api&utm_source=f81df6de",
+      "extracted_skills": []
+    },
+    {
+      "posting_id": "5999906419",
+      "title": "Staff Software Engineer, Data Platform",
+      "employer": "Coinbase",
+      "location": "Tarrytown, Travis County",
+      "posted_at": "2026-12-11T11:45:38Z",
+      "salary_display": "USD 162,457 / year (Adzuna predicted)",
+      "salary_status": "predicted",
+      "redirect_url": "https://www.adzuna.com/details/5999906419?utm_medium=api&utm_source=f81df6de",
+      "extracted_skills": []
+    },
+    {
+      "posting_id": "5999906028",
+      "title": "Software Engineer Full Stack / Backend I (Full Time) - United States",
+      "employer": "Cisco",
+      "location": "Tarrytown, Travis County",
+      "posted_at": "2026-12-11T11:45:30Z",
+      "salary_display": "USD 119,235 / year (Adzuna predicted)",
+      "salary_status": "predicted",
+      "redirect_url": "https://www.adzuna.com/details/5999906028?utm_medium=api&utm_source=f81df6de",
+      "extracted_skills": []
+    },
+    {
+      "posting_id": "5980497397",
+      "title": "Sr. Software Engineer – Sustaining Engineering Group (SEG)",
+      "employer": "Trend Micro",
+      "location": "Austin, Travis County",
+      "posted_at": "2026-11-27T02:50:46Z",
+      "salary_display": "USD 209,507 / year (Adzuna predicted)",
+      "salary_status": "predicted",
+      "redirect_url": "https://www.adzuna.com/details/5980497397?utm_medium=api&utm_source=f81df6de",
+      "extracted_skills": []
+    },
+    {
+      "posting_id": "5980421498",
+      "title": "Staff Software Engineer – Sustaining Engineering Group (SEG)",
+      "employer": "Trend Micro",
+      "location": "Austin, Travis County",
+      "posted_at": "2026-11-27T01:18:13Z",
+      "salary_display": "USD 203,287 / year (Adzuna predicted)",
+      "salary_status": "predicted",
+      "redirect_url": "https://www.adzuna.com/details/5980421498?utm_medium=api&utm_source=f81df6de",
+      "extracted_skills": []
+    },
+    {
+      "posting_id": "5989970620",
+      "title": "Data And AI Solutions Enginer",
+      "employer": "Scadea Solutions Inc",
+      "location": "Bee Cave, Travis County",
+      "posted_at": "2026-12-04T15:15:18Z",
+      "salary_display": "USD 105,086 / year (Adzuna predicted)",
+      "salary_status": "predicted",
+      "redirect_url": "https://www.adzuna.com/land/ad/5989970620?se=zNZfNQb28RG1r5IvzCfirA&utm_medium=api&utm_source=f81df6de&v=4E14FC416701A2EB432019170A326F2401537DE3",
+      "extracted_skills": []
+    },
+    {
+      "posting_id": "6000450672",
+      "title": "Senior Software Engineer (.NET C# and SQL)",
+      "employer": "Fathom Management LLC",
+      "location": "Travis Heights, Travis County",
+      "posted_at": "2026-12-11T20:19:08Z",
+      "salary_display": "USD 110,000 – 120,000 / year (disclosed)",
+      "salary_status": "disclosed",
+      "redirect_url": "https://www.adzuna.com/details/6000450672?utm_medium=api&utm_source=f81df6de",
+      "extracted_skills": [
+        ".NET",
+        "C#",
+        "SQL",
+        ".NET Core",
+        "ASP.NET"
+      ]
+    },
+    {
+      "posting_id": "5970238195",
+      "title": "Sr. Software Engineer, Falcon NG-SIEM, FrontTier Expansions (Hybrid)",
+      "employer": "CrowdStrike",
+      "location": "Austin, Travis County",
+      "posted_at": "2026-11-18T06:53:42Z",
+      "salary_display": "USD 140,000 – 220,000 / year (disclosed)",
+      "salary_status": "disclosed",
+      "redirect_url": "https://www.adzuna.com/details/5970238195?utm_medium=api&utm_source=f81df6de",
+      "extracted_skills": []
+    },
+    {
+      "posting_id": "5971749645",
+      "title": "Data Engineer II, JVM",
+      "employer": "PlayStation",
+      "location": "Austin, Travis County",
+      "posted_at": "2026-11-19T09:28:15Z",
+      "salary_display": "USD 150,100 – 225,100 / year (disclosed)",
+      "salary_status": "disclosed",
+      "redirect_url": "https://www.adzuna.com/details/5971749645?utm_medium=api&utm_source=f81df6de",
+      "extracted_skills": [
+        "Java"
+      ]
+    },
+    {
+      "posting_id": "5991794359",
+      "title": "Senior Systems Engineer – Angular / Node.js Full-Stack Developer",
+      "employer": "Fathom Management LLC",
+      "location": "Travis Heights, Travis County",
+      "posted_at": "2026-12-05T20:17:23Z",
+      "salary_display": "USD 110,000 – 120,000 / year (disclosed)",
+      "salary_status": "disclosed",
+      "redirect_url": "https://www.adzuna.com/details/5991794359?utm_medium=api&utm_source=f81df6de",
+      "extracted_skills": [
+        "Angular",
+        "Node.js"
+      ]
+    },
+    {
+      "posting_id": "5967006976",
+      "title": "Lead Principal Platform Software Engineer",
+      "employer": "Oracle",
+      "location": "Tarrytown, Travis County",
+      "posted_at": "2026-11-15T11:48:05Z",
+      "salary_display": "USD 227,493 / year (Adzuna predicted)",
+      "salary_status": "predicted",
+      "redirect_url": "https://www.adzuna.com/details/5967006976?utm_medium=api&utm_source=f81df6de",
+      "extracted_skills": []
+    },
+    {
+      "posting_id": "5991332221",
+      "title": "Principal Platform Software Engineer- Oracle Health- US citizenship Required",
+      "employer": "Oracle",
+      "location": "Tarrytown, Travis County",
+      "posted_at": "2026-12-05T11:51:02Z",
+      "salary_display": "USD 214,300 / year (Adzuna predicted)",
+      "salary_status": "predicted",
+      "redirect_url": "https://www.adzuna.com/details/5991332221?utm_medium=api&utm_source=f81df6de",
+      "extracted_skills": []
+    }
+  ]
 }

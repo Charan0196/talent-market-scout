@@ -4,57 +4,65 @@
   "seniority": null,
   "work_mode": null,
   "currency": "INR",
-  "summary": "The Bangalore market for Data Analysts shows active demand with 49 relevant postings, though compensation data is sparsely disclosed across employers. Top required technical skills focus heavily on database query and visualization tools like SQL and Power BI.",
+  "summary": "Demand for Data Analysts in Bangalore remains strong with 49 relevant postings, supported by a median disclosed salary of 1,450,000 INR. Core technical requirements heavily center around SQL, Power BI, and Python to attract qualified talent.",
   "insights": [
     {
       "category": "demand",
-      "finding": "There is a strong volume of active opportunities with 49 relevant postings recorded in the Bangalore market.",
+      "finding": "There is strong hiring demand with 49 relevant postings identified in the Bangalore market.",
       "confidence": "High",
       "supporting_postings": 49,
-      "confidence_rationale": "High confidence as supporting postings of 49 meets or exceeds the threshold of 30 relevant postings."
+      "confidence_rationale": "With 49 relevant postings, confidence is high based on the threshold of >= 30 relevant postings."
     },
     {
       "category": "compensation",
-      "finding": "Only 7 employer-disclosed salaries are available, showing a median annual compensation of 1450000 INR with a Q1-Q3 range of 1100000 INR to 1550000 INR.",
+      "finding": "Employers have disclosed salaries for 7 postings, indicating a median annual pay of 1,450,000 INR.",
       "confidence": "Medium",
       "supporting_postings": 7,
-      "confidence_rationale": "Medium confidence as 7 disclosed salaries fall within the 5-14 employer-disclosed salaries threshold."
+      "confidence_rationale": "With 7 employer-disclosed salaries, confidence is medium based on the threshold of 5-14 disclosed salaries."
     },
     {
       "category": "skills",
-      "finding": "SQL leads the technical skill requirements appearing across 3 postings, followed closely by Power BI in 2 postings.",
+      "finding": "Extraction identified 9 postings containing specific technical skills, led by SQL appearing in 4 postings.",
+      "confidence": "Low",
+      "supporting_postings": 9,
+      "confidence_rationale": "With 9 postings with extracted skills, confidence is low based on the threshold of < 10 postings with extracted skills."
+    },
+    {
+      "category": "market_dynamics",
+      "finding": "Recruitment activity is steady, with 17 postings published in the last 7 days and 14 postings between 8 to 14 days ago.",
       "confidence": "High",
       "supporting_postings": 49,
-      "confidence_rationale": "High confidence as total relevant postings of 49 exceed the 30 posting threshold."
+      "confidence_rationale": "With 49 relevant postings underpinning market dynamics, confidence is high based on the threshold of >= 30 relevant postings."
     }
   ],
   "recommendations": {
     "suggested_job_title": "Data Analyst",
-    "salary_band": "1100000 - 1550000 INR annual",
+    "salary_band": "1,100,000 INR to 1,550,000 INR",
     "top_skills_to_lead": [
       "SQL",
       "Power BI",
+      "Python",
+      "LIMS",
       "DAX",
       "Power Query",
-      "Databricks",
-      "Tableau",
-      "Azure",
-      "Python"
+      "API",
+      "PySpark"
     ],
-    "hiring_strategy_note": "Highlight competitive pay and emphasize core analytical tools like SQL and Power BI clearly in your job descriptions to attract qualified local talent."
+    "hiring_strategy_note": "Highlight competitive compensation and core technical requirements like SQL and Power BI clearly in ad copy to attract active candidates in Bangalore."
   },
   "hiring_outlook": {
     "rating": "Competitive",
-    "one_line_reason": "Active hiring across multiple employers combined with limited salary transparency makes standing out with clear compensation essential."
+    "one_line_reason": "Active hiring across multiple employers and limited salary transparency make clear targeting and competitive pay essential."
   },
   "metrics": {
     "total_fetched_deduped": 49,
     "relevant_postings": 49,
     "filtered_irrelevant": 0,
+    "postings_with_skills": 9,
     "recency": {
-      "last_7_days": 20,
-      "days_8_to_14": 12,
-      "days_15_to_30": 17,
+      "last_7_days": 17,
+      "days_8_to_14": 14,
+      "days_15_to_30": 18,
       "older_than_30_days": 0,
       "unknown_date": 0
     },
@@ -76,10 +84,6 @@
         "postings": 2
       },
       {
-        "company": "Labcorp",
-        "postings": 2
-      },
-      {
         "company": "India’s first online school",
         "postings": 1
       },
@@ -89,6 +93,10 @@
       },
       {
         "company": "Gururo",
+        "postings": 1
+      },
+      {
+        "company": "IBM",
         "postings": 1
       }
     ],
@@ -111,13 +119,23 @@
     "top_skills": [
       {
         "skill": "SQL",
-        "postings": 3,
-        "share_pct": 6.1
+        "postings": 4,
+        "share_pct": 8.2
       },
       {
         "skill": "Power BI",
         "postings": 2,
         "share_pct": 4.1
+      },
+      {
+        "skill": "Python",
+        "postings": 2,
+        "share_pct": 4.1
+      },
+      {
+        "skill": "LIMS",
+        "postings": 1,
+        "share_pct": 2.0
       },
       {
         "skill": "DAX",
@@ -130,22 +148,37 @@
         "share_pct": 2.0
       },
       {
+        "skill": "API",
+        "postings": 1,
+        "share_pct": 2.0
+      },
+      {
+        "skill": "PySpark",
+        "postings": 1,
+        "share_pct": 2.0
+      },
+      {
+        "skill": "PL/SQL",
+        "postings": 1,
+        "share_pct": 2.0
+      },
+      {
+        "skill": "SAS",
+        "postings": 1,
+        "share_pct": 2.0
+      },
+      {
+        "skill": "SAP",
+        "postings": 1,
+        "share_pct": 2.0
+      },
+      {
         "skill": "Databricks",
         "postings": 1,
         "share_pct": 2.0
       },
       {
-        "skill": "Tableau",
-        "postings": 1,
-        "share_pct": 2.0
-      },
-      {
         "skill": "Azure",
-        "postings": 1,
-        "share_pct": 2.0
-      },
-      {
-        "skill": "Python",
         "postings": 1,
         "share_pct": 2.0
       },
@@ -169,9 +202,579 @@
     ],
     "warnings": [],
     "confidence_thresholds": {
-      "demand_and_skills": "High >= 30 relevant postings; Medium 10-29 relevant postings; Low < 10 relevant postings.",
+      "demand": "High >= 30 relevant postings; Medium 10-29 relevant postings; Low < 10 relevant postings.",
+      "skills": "High >= 30 postings with extracted skills; Medium 10-29 postings with extracted skills; Low < 10 postings with extracted skills.",
       "compensation": "High >= 15 employer-disclosed salaries; Medium 5-14 employer-disclosed salaries; Low < 5 disclosed salaries or predicted-only estimates."
     },
     "model_used": "gemini-3.5-flash-lite"
-  }
+  },
+  "source_postings": [
+    {
+      "posting_id": "5969568911",
+      "title": "Data Analyst",
+      "employer": "Eurofins GSC IT DC",
+      "location": "Bangalore, Karnataka",
+      "posted_at": "2026-11-18T06:48:50Z",
+      "salary_display": "Not disclosed",
+      "salary_status": "undisclosed",
+      "redirect_url": "https://www.adzuna.in/details/5969568911?utm_medium=api&utm_source=f81df6de",
+      "extracted_skills": [
+        "LIMS"
+      ]
+    },
+    {
+      "posting_id": "5983734064",
+      "title": "Data Analyst",
+      "employer": "Smiths Detection",
+      "location": "Bangalore, Karnataka",
+      "posted_at": "2026-12-01T07:05:49Z",
+      "salary_display": "Not disclosed",
+      "salary_status": "undisclosed",
+      "redirect_url": "https://www.adzuna.in/details/5983734064?utm_medium=api&utm_source=f81df6de",
+      "extracted_skills": [
+        "Power BI",
+        "DAX",
+        "Power Query",
+        "SQL"
+      ]
+    },
+    {
+      "posting_id": "5989783492",
+      "title": "Data Analyst",
+      "employer": "India’s first online school",
+      "location": "Bangalore, Karnataka",
+      "posted_at": "2026-12-04T22:07:50Z",
+      "salary_display": "Not disclosed",
+      "salary_status": "undisclosed",
+      "redirect_url": "https://www.adzuna.in/details/5989783492?utm_medium=api&utm_source=f81df6de",
+      "extracted_skills": []
+    },
+    {
+      "posting_id": "5987239980",
+      "title": "Data Analyst",
+      "employer": "ascendion",
+      "location": "Bangalore, Karnataka",
+      "posted_at": "2026-12-03T09:43:44Z",
+      "salary_display": "Not disclosed",
+      "salary_status": "undisclosed",
+      "redirect_url": "https://www.adzuna.in/details/5987239980?utm_medium=api&utm_source=f81df6de",
+      "extracted_skills": []
+    },
+    {
+      "posting_id": "5972370915",
+      "title": "Data Analyst",
+      "employer": "Gururo",
+      "location": "Bangalore, Karnataka",
+      "posted_at": "2026-11-20T09:33:51Z",
+      "salary_display": "Not disclosed",
+      "salary_status": "undisclosed",
+      "redirect_url": "https://www.adzuna.in/details/5972370915?utm_medium=api&utm_source=f81df6de",
+      "extracted_skills": []
+    },
+    {
+      "posting_id": "5982300432",
+      "title": "Data Analyst",
+      "employer": "IBM",
+      "location": "Bangalore, Karnataka",
+      "posted_at": "2026-11-29T09:41:51Z",
+      "salary_display": "Not disclosed",
+      "salary_status": "undisclosed",
+      "redirect_url": "https://www.adzuna.in/details/5982300432?utm_medium=api&utm_source=f81df6de",
+      "extracted_skills": []
+    },
+    {
+      "posting_id": "5963066900",
+      "title": "Data Analyst",
+      "employer": "CertifyOS",
+      "location": "Bangalore, Karnataka",
+      "posted_at": "2026-11-12T18:12:38Z",
+      "salary_display": "Not disclosed",
+      "salary_status": "undisclosed",
+      "redirect_url": "https://www.adzuna.in/details/5963066900?utm_medium=api&utm_source=f81df6de",
+      "extracted_skills": [
+        "API"
+      ]
+    },
+    {
+      "posting_id": "5964774530",
+      "title": "Data Analyst",
+      "employer": "Fam",
+      "location": "Bangalore, Karnataka",
+      "posted_at": "2026-11-13T22:20:16Z",
+      "salary_display": "Not disclosed",
+      "salary_status": "undisclosed",
+      "redirect_url": "https://www.adzuna.in/details/5964774530?utm_medium=api&utm_source=f81df6de",
+      "extracted_skills": []
+    },
+    {
+      "posting_id": "6000805227",
+      "title": "Data Analyst",
+      "employer": "Kyndryl",
+      "location": "Bangalore, Karnataka",
+      "posted_at": "2026-12-12T12:46:17Z",
+      "salary_display": "Not disclosed",
+      "salary_status": "undisclosed",
+      "redirect_url": "https://www.adzuna.in/details/6000805227?utm_medium=api&utm_source=f81df6de",
+      "extracted_skills": [
+        "SQL",
+        "PL/SQL",
+        "Python",
+        "SAS",
+        "PySpark"
+      ]
+    },
+    {
+      "posting_id": "5972408749",
+      "title": "Data Analyst",
+      "employer": "Aditi Tech Consulting Private Limited",
+      "location": "Bangalore, Karnataka",
+      "posted_at": "2026-11-20T09:41:04Z",
+      "salary_display": "Not disclosed",
+      "salary_status": "undisclosed",
+      "redirect_url": "https://www.adzuna.in/details/5972408749?utm_medium=api&utm_source=f81df6de",
+      "extracted_skills": [
+        "SAP",
+        "Databricks"
+      ]
+    },
+    {
+      "posting_id": "5979238099",
+      "title": "Data Analyst",
+      "employer": "Zimmer Biomet",
+      "location": "Bangalore, Karnataka",
+      "posted_at": "2026-11-26T12:42:37Z",
+      "salary_display": "Not disclosed",
+      "salary_status": "undisclosed",
+      "redirect_url": "https://www.adzuna.in/details/5979238099?utm_medium=api&utm_source=f81df6de",
+      "extracted_skills": []
+    },
+    {
+      "posting_id": "5995666089",
+      "title": "Data Analyst",
+      "employer": "Danaher Corporation",
+      "location": "Bangalore, Karnataka",
+      "posted_at": "2026-12-09T12:44:10Z",
+      "salary_display": "Not disclosed",
+      "salary_status": "undisclosed",
+      "redirect_url": "https://www.adzuna.in/details/5995666089?utm_medium=api&utm_source=f81df6de",
+      "extracted_skills": []
+    },
+    {
+      "posting_id": "6000804540",
+      "title": "Data Analyst",
+      "employer": "Insight Global",
+      "location": "Bangalore, Karnataka",
+      "posted_at": "2026-12-12T12:46:12Z",
+      "salary_display": "Not disclosed",
+      "salary_status": "undisclosed",
+      "redirect_url": "https://www.adzuna.in/details/6000804540?utm_medium=api&utm_source=f81df6de",
+      "extracted_skills": []
+    },
+    {
+      "posting_id": "5996767200",
+      "title": "Senior Data Analyst",
+      "employer": "Smiths Detection",
+      "location": "Bangalore, Karnataka",
+      "posted_at": "2026-12-10T07:20:23Z",
+      "salary_display": "Not disclosed",
+      "salary_status": "undisclosed",
+      "redirect_url": "https://www.adzuna.in/details/5996767200?utm_medium=api&utm_source=f81df6de",
+      "extracted_skills": [
+        "SQL",
+        "Power BI"
+      ]
+    },
+    {
+      "posting_id": "5987233012",
+      "title": "Sr. Data Analyst",
+      "employer": "Time Hack Consulting",
+      "location": "Bangalore, Karnataka",
+      "posted_at": "2026-12-03T09:40:21Z",
+      "salary_display": "INR 1,200,000 – 2,000,000 / year (disclosed)",
+      "salary_status": "disclosed",
+      "redirect_url": "https://www.adzuna.in/details/5987233012?utm_medium=api&utm_source=f81df6de",
+      "extracted_skills": []
+    },
+    {
+      "posting_id": "5988869393",
+      "title": "Senior Data Analyst",
+      "employer": "Eurofins GSC IT DC",
+      "location": "Bangalore, Karnataka",
+      "posted_at": "2026-12-04T07:24:41Z",
+      "salary_display": "Not disclosed",
+      "salary_status": "undisclosed",
+      "redirect_url": "https://www.adzuna.in/details/5988869393?utm_medium=api&utm_source=f81df6de",
+      "extracted_skills": []
+    },
+    {
+      "posting_id": "5996252513",
+      "title": "Data Analyst II",
+      "employer": "MiQ",
+      "location": "Bangalore, Karnataka",
+      "posted_at": "2026-12-09T22:13:58Z",
+      "salary_display": "Not disclosed",
+      "salary_status": "undisclosed",
+      "redirect_url": "https://www.adzuna.in/details/5996252513?utm_medium=api&utm_source=f81df6de",
+      "extracted_skills": []
+    },
+    {
+      "posting_id": "5997996462",
+      "title": "Senior Data Analyst",
+      "employer": "Scripbox",
+      "location": "Richmond Town, Bangalore",
+      "posted_at": "2026-12-10T20:50:04Z",
+      "salary_display": "INR 1,100,000 – 1,800,000 / year (disclosed)",
+      "salary_status": "disclosed",
+      "redirect_url": "https://www.adzuna.in/details/5997996462?utm_medium=api&utm_source=f81df6de",
+      "extracted_skills": []
+    },
+    {
+      "posting_id": "5991319463",
+      "title": "Data Analyst- Finance",
+      "employer": "Paytm",
+      "location": "Bangalore, Karnataka",
+      "posted_at": "2026-12-05T22:11:21Z",
+      "salary_display": "Not disclosed",
+      "salary_status": "undisclosed",
+      "redirect_url": "https://www.adzuna.in/details/5991319463?utm_medium=api&utm_source=f81df6de",
+      "extracted_skills": []
+    },
+    {
+      "posting_id": "5986177203",
+      "title": "(Senior) Data Analyst",
+      "employer": "Euromonitor",
+      "location": "Bangalore, Karnataka",
+      "posted_at": "2026-12-02T18:18:10Z",
+      "salary_display": "Not disclosed",
+      "salary_status": "undisclosed",
+      "redirect_url": "https://www.adzuna.in/details/5986177203?utm_medium=api&utm_source=f81df6de",
+      "extracted_skills": []
+    },
+    {
+      "posting_id": "5970531286",
+      "title": "Senior Data Analyst",
+      "employer": "Noora Health",
+      "location": "Indiranagar, Bangalore",
+      "posted_at": "2026-11-18T22:11:44Z",
+      "salary_display": "Not disclosed",
+      "salary_status": "undisclosed",
+      "redirect_url": "https://www.adzuna.in/details/5970531286?utm_medium=api&utm_source=f81df6de",
+      "extracted_skills": []
+    },
+    {
+      "posting_id": "5994548741",
+      "title": "Senior Data Analyst",
+      "employer": "7-Eleven Global Solution Center – India",
+      "location": "Bangalore, Karnataka",
+      "posted_at": "2026-12-08T18:22:15Z",
+      "salary_display": "Not disclosed",
+      "salary_status": "undisclosed",
+      "redirect_url": "https://www.adzuna.in/details/5994548741?utm_medium=api&utm_source=f81df6de",
+      "extracted_skills": []
+    },
+    {
+      "posting_id": "5973111570",
+      "title": "AI Data Analyst",
+      "employer": "Rockwell Automation",
+      "location": "Bangalore, Karnataka",
+      "posted_at": "2026-11-20T22:34:58Z",
+      "salary_display": "Not disclosed",
+      "salary_status": "undisclosed",
+      "redirect_url": "https://www.adzuna.in/details/5973111570?utm_medium=api&utm_source=f81df6de",
+      "extracted_skills": []
+    },
+    {
+      "posting_id": "5990723811",
+      "title": "Senior Data Analyst",
+      "employer": "Epsilon",
+      "location": "Ramakrishna Hegde Nagar, Bangalore",
+      "posted_at": "2026-12-05T12:41:12Z",
+      "salary_display": "Not disclosed",
+      "salary_status": "undisclosed",
+      "redirect_url": "https://www.adzuna.in/details/5990723811?utm_medium=api&utm_source=f81df6de",
+      "extracted_skills": []
+    },
+    {
+      "posting_id": "5987462482",
+      "title": "Senior Data Analyst",
+      "employer": "Target",
+      "location": "Bangalore, Karnataka",
+      "posted_at": "2026-12-03T12:43:48Z",
+      "salary_display": "Not disclosed",
+      "salary_status": "undisclosed",
+      "redirect_url": "https://www.adzuna.in/details/5987462482?utm_medium=api&utm_source=f81df6de",
+      "extracted_skills": []
+    },
+    {
+      "posting_id": "5964494066",
+      "title": "Clinical Data Analyst",
+      "employer": "HyrHub",
+      "location": "Bangalore, Karnataka",
+      "posted_at": "2026-11-13T18:33:17Z",
+      "salary_display": "INR 700,000 – 1,500,000 / year (disclosed)",
+      "salary_status": "disclosed",
+      "redirect_url": "https://www.adzuna.in/details/5964494066?utm_medium=api&utm_source=f81df6de",
+      "extracted_skills": []
+    },
+    {
+      "posting_id": "5983333533",
+      "title": "DATA ANALYST L3",
+      "employer": "Wipro",
+      "location": "Bangalore, Karnataka",
+      "posted_at": "2026-11-30T18:17:20Z",
+      "salary_display": "Not disclosed",
+      "salary_status": "undisclosed",
+      "redirect_url": "https://www.adzuna.in/details/5983333533?utm_medium=api&utm_source=f81df6de",
+      "extracted_skills": []
+    },
+    {
+      "posting_id": "6000805333",
+      "title": "Clinical Data Analyst II",
+      "employer": "Labcorp",
+      "location": "Bangalore, Karnataka",
+      "posted_at": "2026-12-12T12:46:18Z",
+      "salary_display": "Not disclosed",
+      "salary_status": "undisclosed",
+      "redirect_url": "https://www.adzuna.in/details/6000805333?utm_medium=api&utm_source=f81df6de",
+      "extracted_skills": []
+    },
+    {
+      "posting_id": "5975254354",
+      "title": "Blockchain Reference Data Analyst",
+      "employer": "Lukka",
+      "location": "Bangalore, Karnataka",
+      "posted_at": "2026-11-22T22:25:15Z",
+      "salary_display": "Not disclosed",
+      "salary_status": "undisclosed",
+      "redirect_url": "https://www.adzuna.in/details/5975254354?utm_medium=api&utm_source=f81df6de",
+      "extracted_skills": []
+    },
+    {
+      "posting_id": "5963084588",
+      "title": "Senior Clinical Data Analyst",
+      "employer": "HyrHub",
+      "location": "Bangalore, Karnataka",
+      "posted_at": "2026-11-12T18:32:49Z",
+      "salary_display": "INR 700,000 – 1,500,000 / year (disclosed)",
+      "salary_status": "disclosed",
+      "redirect_url": "https://www.adzuna.in/details/5963084588?utm_medium=api&utm_source=f81df6de",
+      "extracted_skills": []
+    },
+    {
+      "posting_id": "5964782207",
+      "title": "Finance and Strategy Data Analyst",
+      "employer": "Stripe",
+      "location": "Bangalore, Karnataka",
+      "posted_at": "2026-11-13T22:28:07Z",
+      "salary_display": "Not disclosed",
+      "salary_status": "undisclosed",
+      "redirect_url": "https://www.adzuna.in/details/5964782207?utm_medium=api&utm_source=f81df6de",
+      "extracted_skills": []
+    },
+    {
+      "posting_id": "5963463980",
+      "title": "Data Analyst -Technical Lead",
+      "employer": "RGBSI",
+      "location": "Bangalore, Karnataka",
+      "posted_at": "2026-11-12T22:20:31Z",
+      "salary_display": "Not disclosed",
+      "salary_status": "undisclosed",
+      "redirect_url": "https://www.adzuna.in/details/5963463980?utm_medium=api&utm_source=f81df6de",
+      "extracted_skills": []
+    },
+    {
+      "posting_id": "5988869388",
+      "title": "BI/Data Analyst - Power Platform",
+      "employer": "Eurofins GSC IT DC",
+      "location": "Bangalore, Karnataka",
+      "posted_at": "2026-12-04T07:24:41Z",
+      "salary_display": "Not disclosed",
+      "salary_status": "undisclosed",
+      "redirect_url": "https://www.adzuna.in/details/5988869388?utm_medium=api&utm_source=f81df6de",
+      "extracted_skills": []
+    },
+    {
+      "posting_id": "5993508417",
+      "title": "Data Analyst-IDI-CSR COE",
+      "employer": "Sattva Consulting",
+      "location": "Bangalore, Karnataka",
+      "posted_at": "2026-12-07T22:08:56Z",
+      "salary_display": "Not disclosed",
+      "salary_status": "undisclosed",
+      "redirect_url": "https://www.adzuna.in/details/5993508417?utm_medium=api&utm_source=f81df6de",
+      "extracted_skills": []
+    },
+    {
+      "posting_id": "5967974292",
+      "title": "Business Analyst Data Analyst JobID JC0015828",
+      "employer": "WLEN WorldJobs LLP",
+      "location": "Bangalore, Karnataka",
+      "posted_at": "2026-11-16T22:16:20Z",
+      "salary_display": "INR 600,000 / year (disclosed)",
+      "salary_status": "disclosed",
+      "redirect_url": "https://www.adzuna.in/details/5967974292?utm_medium=api&utm_source=f81df6de",
+      "extracted_skills": [
+        "Azure"
+      ]
+    },
+    {
+      "posting_id": "5996926719",
+      "title": "Lead, Digital Governance and IT Data Analyst",
+      "employer": "Schneider Electric",
+      "location": "Bangalore, Karnataka",
+      "posted_at": "2026-12-10T09:55:36Z",
+      "salary_display": "Not disclosed",
+      "salary_status": "undisclosed",
+      "redirect_url": "https://www.adzuna.in/details/5996926719?utm_medium=api&utm_source=f81df6de",
+      "extracted_skills": []
+    },
+    {
+      "posting_id": "5993596793",
+      "title": "Data Operation Analyst",
+      "employer": "Acme Services Private Limited",
+      "location": "Richmond Town, Bangalore",
+      "posted_at": "2026-12-08T00:28:53Z",
+      "salary_display": "INR 1,900,000 – 2,000,000 / year (disclosed)",
+      "salary_status": "disclosed",
+      "redirect_url": "https://www.adzuna.in/details/5993596793?utm_medium=api&utm_source=f81df6de",
+      "extracted_skills": [
+        "Python",
+        "SQL"
+      ]
+    },
+    {
+      "posting_id": "5972595057",
+      "title": "Data Analyst and Auditor Support - Environment Health and Safety",
+      "employer": "3M",
+      "location": "Bangalore, Karnataka",
+      "posted_at": "2026-11-20T12:35:39Z",
+      "salary_display": "Not disclosed",
+      "salary_status": "undisclosed",
+      "redirect_url": "https://www.adzuna.in/details/5972595057?utm_medium=api&utm_source=f81df6de",
+      "extracted_skills": []
+    },
+    {
+      "posting_id": "5970562569",
+      "title": "Data Science Analyst",
+      "employer": "eBay",
+      "location": "Bangalore, Karnataka",
+      "posted_at": "2026-11-18T22:33:07Z",
+      "salary_display": "Not disclosed",
+      "salary_status": "undisclosed",
+      "redirect_url": "https://www.adzuna.in/details/5970562569?utm_medium=api&utm_source=f81df6de",
+      "extracted_skills": []
+    },
+    {
+      "posting_id": "5987835937",
+      "title": "Data Management Analyst",
+      "employer": "Weekday AI",
+      "location": "Bangalore, Karnataka",
+      "posted_at": "2026-12-03T18:19:12Z",
+      "salary_display": "Not disclosed",
+      "salary_status": "undisclosed",
+      "redirect_url": "https://www.adzuna.in/details/5987835937?utm_medium=api&utm_source=f81df6de",
+      "extracted_skills": []
+    },
+    {
+      "posting_id": "5986479610",
+      "title": "Data Visualization - Analyst",
+      "employer": "JPMorganChase",
+      "location": "Bangalore, Karnataka",
+      "posted_at": "2026-12-02T22:25:57Z",
+      "salary_display": "Not disclosed",
+      "salary_status": "undisclosed",
+      "redirect_url": "https://www.adzuna.in/details/5986479610?utm_medium=api&utm_source=f81df6de",
+      "extracted_skills": []
+    },
+    {
+      "posting_id": "5989786317",
+      "title": "Data Management Analyst",
+      "employer": "Weekday",
+      "location": "Bangalore, Karnataka",
+      "posted_at": "2026-12-04T22:10:07Z",
+      "salary_display": "INR 1,200,000 – 1,800,000 / year (disclosed)",
+      "salary_status": "disclosed",
+      "redirect_url": "https://www.adzuna.in/details/5989786317?utm_medium=api&utm_source=f81df6de",
+      "extracted_skills": []
+    },
+    {
+      "posting_id": "5993356835",
+      "title": "Senior Data Analyst, Ingredients (6 Months Fixed Contract)",
+      "employer": "Euromonitor",
+      "location": "Bangalore, Karnataka",
+      "posted_at": "2026-12-07T18:20:57Z",
+      "salary_display": "Not disclosed",
+      "salary_status": "undisclosed",
+      "redirect_url": "https://www.adzuna.in/details/5993356835?utm_medium=api&utm_source=f81df6de",
+      "extracted_skills": []
+    },
+    {
+      "posting_id": "5996255177",
+      "title": "Salesforce Data & Reporting Analyst",
+      "employer": "Cushman & Wakefield",
+      "location": "Bangalore, Karnataka",
+      "posted_at": "2026-12-09T22:16:01Z",
+      "salary_display": "Not disclosed",
+      "salary_status": "undisclosed",
+      "redirect_url": "https://www.adzuna.in/details/5996255177?utm_medium=api&utm_source=f81df6de",
+      "extracted_skills": [
+        "Salesforce"
+      ]
+    },
+    {
+      "posting_id": "5988271203",
+      "title": "Senior Data Governance Analyst",
+      "employer": "Finastra Technology",
+      "location": "Bangalore, Karnataka",
+      "posted_at": "2026-12-03T22:12:52Z",
+      "salary_display": "Not disclosed",
+      "salary_status": "undisclosed",
+      "redirect_url": "https://www.adzuna.in/details/5988271203?utm_medium=api&utm_source=f81df6de",
+      "extracted_skills": []
+    },
+    {
+      "posting_id": "5984919007",
+      "title": "Product Development Data Analyst and Client Reporting Specialist, Assistant Vice President",
+      "employer": "State Street",
+      "location": "Bangalore, Karnataka",
+      "posted_at": "2026-12-01T22:41:19Z",
+      "salary_display": "Not disclosed",
+      "salary_status": "undisclosed",
+      "redirect_url": "https://www.adzuna.in/details/5984919007?utm_medium=api&utm_source=f81df6de",
+      "extracted_skills": []
+    },
+    {
+      "posting_id": "5985833675",
+      "title": "Data Science Analyst - Cigna Healthcare",
+      "employer": "The Cigna Group",
+      "location": "Bangalore, Karnataka",
+      "posted_at": "2026-12-02T12:45:09Z",
+      "salary_display": "Not disclosed",
+      "salary_status": "undisclosed",
+      "redirect_url": "https://www.adzuna.in/details/5985833675?utm_medium=api&utm_source=f81df6de",
+      "extracted_skills": []
+    },
+    {
+      "posting_id": "5965395340",
+      "title": "Sr. Data Research Analyst II",
+      "employer": "RELX INC",
+      "location": "Bangalore, Karnataka",
+      "posted_at": "2026-11-14T12:32:14Z",
+      "salary_display": "Not disclosed",
+      "salary_status": "undisclosed",
+      "redirect_url": "https://www.adzuna.in/details/5965395340?utm_medium=api&utm_source=f81df6de",
+      "extracted_skills": []
+    },
+    {
+      "posting_id": "5978647204",
+      "title": "Analyst - Data Engineer",
+      "employer": "AstraZeneca",
+      "location": "Bangalore, Karnataka",
+      "posted_at": "2026-11-25T22:34:38Z",
+      "salary_display": "Not disclosed",
+      "salary_status": "undisclosed",
+      "redirect_url": "https://www.adzuna.in/details/5978647204?utm_medium=api&utm_source=f81df6de",
+      "extracted_skills": []
+    }
+  ]
 }

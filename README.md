@@ -16,7 +16,7 @@ A human-in-the-loop (HITL) AI agent built with **LangGraph**, **LangChain**, **P
   - Automatic retry + fallback model (`gemini-3.5-flash-lite` → `gemini-3.5-flash`) plus deterministic fallbacks if both LLMs return malformed output or encounter outages.
   - Adzuna HTTP retry/backoff on `429` rate limits, `5xx` errors, and network timeouts.
   - Separates **employer-disclosed pay** (`salary_is_predicted=False`) from **Adzuna ML predicted estimates**, annualizes hourly/monthly/LPA figures, converts across currencies into one output currency, and guards against `NaN`/`Infinity` and zero-division.
-  - Counts each canonicalized skill **at most once per posting** (e.g., `"Postgres"` + `"PostgreSQL"` → `"PostgreSQL"`).
+  - Counts each canonicalized skill **at most once per posting** (e.g., `"Postgres"` + `"PostgreSQL"` → `"PostgreSQL"`) and attaches posting-level traceability (`source_postings` with IDs, employers, dates, pay status, and Adzuna URLs).
   - Handles vague answers to clarifying questions without infinite loops by recording explicit assumptions.
 - **Long-Term Memory (`LangGraph Store`)**:
   - Uses `InMemoryStore` keyed by `user_id` to remember preferred reporting currency across separate runs/threads.
@@ -66,7 +66,8 @@ graph TD
 
 ### Confidence Tag Thresholds
 
-- **Demand & Skills insights**: `High` ≥ 30 relevant postings; `Medium` 10–29 relevant postings; `Low` < 10 relevant postings.
+- **Demand insights**: `High` ≥ 30 relevant postings; `Medium` 10–29 relevant postings; `Low` < 10 relevant postings.
+- **Skills insights**: `High` ≥ 30 postings with extracted skills (`postings_with_skills`); `Medium` 10–29; `Low` < 10.
 - **Compensation insights**: `High` ≥ 15 employer-disclosed salaries; `Medium` 5–14 disclosed salaries; `Low` < 5 disclosed salaries (or when stats rely solely on Adzuna ML estimates).
 
 ---
@@ -82,7 +83,7 @@ graph TD
 ### Install
 
 ```bash
-git clone https://github.com/Charan0196/talent-market-scout
+git clone https://github.com/Charan0196/talent-market-scout.git
 cd talent-market-scout
 
 # Using uv (recommended)

@@ -5,6 +5,10 @@ from __future__ import annotations
 from talent_scout.schemas import MarketBrief
 
 
+def _escape_md_cell(value: str | None) -> str:
+    return (value or "").replace("|", "\\|").replace("\n", " ").strip()
+
+
 def format_money(amount: float | None, currency: str) -> str:
     """Format an annual currency amount concisely."""
     if amount is None:
@@ -112,6 +116,30 @@ def render_brief_markdown(brief: MarketBrief) -> str:
         lines.append("| --- | ---: | ---: |")
         for sk in brief.metrics.top_skills[:10]:
             lines.append(f"| {sk.skill} | {sk.postings} | {sk.share_pct:.1f}% |")
+
+    if brief.source_postings:
+        lines.extend(["", "## Source Postings Evidence", ""])
+        shown = brief.source_postings[:50]
+        if len(brief.source_postings) > 50:
+            lines.append(
+                f"Showing 50 of {len(brief.source_postings)} relevant postings; "
+                "all postings are preserved in the JSON brief."
+            )
+            lines.append("")
+        lines.append("| ID | Job Title | Employer | Location | Posted | Salary | Job Link |")
+        lines.append("| --- | --- | --- | --- | --- | --- | --- |")
+        for sp in shown:
+            date_str = (sp.posted_at or "Unknown")[:10]
+            link_str = f"[View]({sp.redirect_url})" if sp.redirect_url else "N/A"
+            lines.append(
+                f"| `{_escape_md_cell(sp.posting_id)}` | "
+                f"{_escape_md_cell(sp.title)} | "
+                f"{_escape_md_cell(sp.employer)} | "
+                f"{_escape_md_cell(sp.location)} | "
+                f"{_escape_md_cell(date_str)} | "
+                f"{_escape_md_cell(sp.salary_display)} | "
+                f"{link_str} |"
+            )
 
     lines.extend(["", "## Run Notes", ""])
     lines.append(

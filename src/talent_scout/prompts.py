@@ -59,8 +59,10 @@ Strict grounding rules:
   Each insight MUST include:
   - `supporting_postings`: exact count of postings behind that finding (from metrics).
   - `confidence`: MUST obey these exact thresholds:
-    * Demand & Skills: High >= 30 relevant postings; Medium 10-29; Low < 10.
+    * Demand & Market Dynamics: High >= 30 relevant postings; Medium 10-29; Low < 10.
+    * Skills: High >= 30 postings with extracted skills (`postings_with_skills`); Medium 10-29; Low < 10.
     * Compensation: High >= 15 employer-disclosed salaries; Medium 5-14 disclosed salaries; Low < 5 disclosed salaries or predicted-only estimates.
+  - `confidence_rationale`: Write one clean, final sentence citing the exact posting count and threshold; never include scratchpad reasoning or self-corrections.
   - `confidence_rationale`: explicitly cite the count and threshold.
 - `recommendations`:
   - `suggested_job_title`: clear market-standard title.
