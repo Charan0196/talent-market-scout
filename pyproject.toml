@@ -39,6 +39,9 @@ where = ["src"]
 [tool.setuptools.package-data]
 "talent_scout.web" = ["static/*.html"]
 
+[tool.vercel]
+entrypoint = "src.talent_scout.web.app:app"
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src"]
