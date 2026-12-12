@@ -82,7 +82,7 @@ graph TD
 ### Install
 
 ```bash
-git clone (https://github.com/Charan0196/talent-market-scout)
+git clone https://github.com/Charan0196/talent-market-scout
 cd talent-market-scout
 
 # Using uv (recommended)
