@@ -1,9 +1,9 @@
 # Talent Market Scout Agent
 
 A human-in-the-loop (HITL) AI agent built with **LangGraph**, **LangChain**, **Pydantic**, and the **Adzuna Jobs API** that turns a hiring request into an evidence-backed talent market brief (JSON + Markdown) for Customer Success Managers (CSMs).
-Live Demo : https://talent-market-scout-six.vercel.app/
----
 
+---
+Live Demo : https://talent-market-scout-six.vercel.app/
 ## Features
 
 - **Explicit LangGraph `StateGraph`** with typed `ScoutState` schema, checkpointer (`MemorySaver`), and conditional routing edges:
