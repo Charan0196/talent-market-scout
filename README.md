@@ -82,8 +82,8 @@ graph TD
 ### Install
 
 ```bash
-git clone <your-repo-url>
-cd scout
+git clone (https://github.com/Charan0196/talent-market-scout)
+cd talent-market-scout
 
 # Using uv (recommended)
 uv venv --python 3.13
