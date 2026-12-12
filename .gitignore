@@ -1,0 +1,30 @@
+# Secrets & local environment
+.env
+.env.*
+!.env.example
+
+# Assessment PDF (per assessment rules: do not commit to GitHub repo)
+Joveo_Talent_Agent_Assessment.pdf
+*.pdf
+
+# Python virtual environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# Testing & coverage
+.pytest_cache/
+.coverage
+htmlcov/
+.ruff_cache/
+
+# Local databases / OS files
+*.db
+*.sqlite*
+.DS_Store
