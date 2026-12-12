@@ -934,18 +934,24 @@ def build_scout_graph(
                 logger.warning("Brief synthesis LLM failed, using fallback draft: %s", exc)
                 draft = _build_fallback_brief_draft(role, location, metrics)
 
-        # Enforce objective confidence thresholds so LLM insights never overclaim thin evidence.
+        # Enforce objective, distinct evidence counts & confidence thresholds per category.
         validated_insights: list[MarketInsight] = []
         for ins in draft.insights:
             if ins.category == "compensation":
                 support = comp.disclosed_count
             elif ins.category == "skills":
                 support = metrics.postings_with_skills
+            elif ins.category == "market_dynamics":
+                finding_low = ins.finding.lower()
+                if "7 day" in finding_low or "seven day" in finding_low or "last 7" in finding_low:
+                    support = metrics.recency.last_7_days
+                else:
+                    support = min(
+                        ins.supporting_postings or metrics.recency.last_7_days,
+                        metrics.relevant_postings,
+                    )
             else:
-                support = min(
-                    ins.supporting_postings or metrics.relevant_postings,
-                    metrics.relevant_postings,
-                )
+                support = metrics.relevant_postings
             exact_tier = compute_confidence_level(
                 ins.category,
                 support,
@@ -983,6 +989,14 @@ def build_scout_graph(
             batches=state.get("batch_analyses", []),
             target_currency=target_currency,
         )
+        all_assumptions = list(
+            dict.fromkeys(
+                [
+                    *state.get("assumptions", []),
+                    "Hiring outlook is a demand-side assessment inferred from job postings and recency; candidate supply is not directly measured.",
+                ]
+            )
+        )
 
         run_notes = RunNotes(
             questions_asked=list(state.get("clarification_qa", [])),
@@ -991,7 +1005,7 @@ def build_scout_graph(
             postings_analysed=metrics.relevant_postings,
             search_retries_used=state.get("retry_count", 0),
             broadening_steps=list(state.get("broadening_history", [])),
-            assumptions=list(dict.fromkeys(state.get("assumptions", []))),
+            assumptions=all_assumptions,
             warnings=list(dict.fromkeys(state.get("fetch_warnings", []))),
             confidence_thresholds=CONFIDENCE_THRESHOLDS_DESCRIPTION,
             model_used=model_used,

@@ -257,6 +257,12 @@ class HiringOutlook(BaseModel):
 
     rating: HiringOutlookRating
     one_line_reason: str
+    methodology_note: str = Field(
+        default=(
+            "Demand-side assessment inferred from active posting volume, recency, and employer "
+            "spread; does not directly measure candidate supply or applicant pool depth."
+        )
+    )
 
 
 class BriefNarrativeDraft(BaseModel):
@@ -295,6 +301,12 @@ class EvidencePosting(BaseModel):
     posted_at: str | None = None
     salary_display: str
     salary_status: Literal["disclosed", "predicted", "undisclosed"]
+    raw_salary_min: float | None = None
+    raw_salary_max: float | None = None
+    raw_salary_currency: str | None = None
+    normalized_annual_min: float | None = None
+    normalized_annual_max: float | None = None
+    normalized_currency: str = "USD"
     redirect_url: str | None = None
     extracted_skills: list[str] = Field(default_factory=list)
 

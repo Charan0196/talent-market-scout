@@ -504,22 +504,34 @@
         <li>Q: ${qa.questions.map(escapeHtml).join(" / ")}<br/>A: ${escapeHtml(qa.answer)}</li>
       `).join("");
 
-      const evidenceRows = (brief.source_postings || []).slice(0, 50).map(sp => {
+      const sourcePostings = brief.source_postings || [];
+      function buildEvidenceRow(sp) {
         const safeUrl = sp.redirect_url && /^https?:\/\//i.test(sp.redirect_url) ? sp.redirect_url : null;
         const linkCell = safeUrl
-          ? `<a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer">View</a>`
+          ? `<a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer">Original URL</a>`
           : "N/A";
         const dateStr = escapeHtml((sp.posted_at || "Unknown").slice(0, 10));
-        return `<tr>
-          <td><code>${escapeHtml(sp.posting_id)}</code></td>
-          <td>${escapeHtml(sp.title)}</td>
-          <td>${escapeHtml(sp.employer)}</td>
-          <td>${escapeHtml(sp.location)}</td>
-          <td>${dateStr}</td>
-          <td>${escapeHtml(sp.salary_display)}</td>
-          <td>${linkCell}</td>
+        return `<tr style="border-bottom:1px solid var(--border);">
+          <td style="padding:6px 4px;"><code>${escapeHtml(sp.posting_id)}</code></td>
+          <td style="padding:6px 4px;">${escapeHtml(sp.title)}</td>
+          <td style="padding:6px 4px;">${escapeHtml(sp.employer)}</td>
+          <td style="padding:6px 4px;">${escapeHtml(sp.location)}</td>
+          <td style="padding:6px 4px;">${dateStr}</td>
+          <td style="padding:6px 4px;">${escapeHtml(sp.salary_display)}</td>
+          <td style="padding:6px 4px;">${linkCell}</td>
         </tr>`;
-      }).join("");
+      }
+      const evidenceRowsPreview = sourcePostings.slice(0, 15).map(buildEvidenceRow).join("");
+      const evidenceRowsAll = sourcePostings.map(buildEvidenceRow).join("");
+      window.__toggleAllEvidence = function () {
+        const tbody = document.getElementById("evidenceTbody");
+        const btn = document.getElementById("evidenceToggleBtn");
+        if (!tbody || !btn) return;
+        const expanded = btn.dataset.expanded === "true";
+        tbody.innerHTML = expanded ? evidenceRowsPreview : evidenceRowsAll;
+        btn.dataset.expanded = expanded ? "false" : "true";
+        btn.textContent = expanded ? `Show all ${sourcePostings.length} postings` : "Show first 15";
+      };
 
       sec.innerHTML = `
         <div class="card">
@@ -527,6 +539,7 @@
             <div>
               <h2 style="margin:0;">${escapeHtml(brief.role)} — ${escapeHtml(brief.location)}</h2>
               <p class="status-text" style="margin:4px 0 0;">${escapeHtml(brief.hiring_outlook.one_line_reason)}</p>
+              <p class="status-text" style="margin:2px 0 0;font-size:0.8rem;"><em>${escapeHtml(brief.hiring_outlook.methodology_note || "")}</em></p>
             </div>
             <span class="badge ${outlookClass(brief.hiring_outlook.rating)}" style="font-size:0.95rem;padding:6px 14px;">
               ${escapeHtml(brief.hiring_outlook.rating)}
@@ -565,18 +578,20 @@
         </div>
 
         <div class="card">
-          <details>
-            <summary style="cursor:pointer;font-weight:700;">Source Postings Evidence (${(brief.source_postings || []).length} postings)</summary>
-            <div style="overflow-x:auto;margin-top:10px;">
+          <details open>
+            <summary style="cursor:pointer;font-weight:700;">Source Postings Evidence (${sourcePostings.length} postings)</summary>
+            <p class="status-text" style="margin:6px 0 8px;">Showing ${Math.min(15, sourcePostings.length)} of ${sourcePostings.length} traceable source postings in UI; all ${sourcePostings.length} records (with raw &amp; normalized salaries) are retained in Download JSON.</p>
+            <div style="overflow-x:auto;margin-top:8px;">
               <table style="width:100%;border-collapse:collapse;font-size:0.84rem;text-align:left;">
                 <thead>
                   <tr style="border-bottom:1px solid var(--border);">
-                    <th>ID</th><th>Title</th><th>Employer</th><th>Location</th><th>Date</th><th>Salary</th><th>Link</th>
+                    <th>ID</th><th>Job Title</th><th>Employer</th><th>Location</th><th>Posted</th><th>Salary</th><th>Source</th>
                   </tr>
                 </thead>
-                <tbody>${evidenceRows}</tbody>
+                <tbody id="evidenceTbody">${evidenceRowsPreview || '<tr><td colspan="7">No matching source postings retrieved.</td></tr>'}</tbody>
               </table>
             </div>
+            ${sourcePostings.length > 15 ? `<div class="actions"><button type="button" id="evidenceToggleBtn" data-expanded="false" class="secondary" onclick="window.__toggleAllEvidence()">Show all ${sourcePostings.length} postings</button></div>` : ""}
           </details>
         </div>
 

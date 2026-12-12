@@ -73,6 +73,10 @@ CONFIDENCE_THRESHOLDS_DESCRIPTION: dict[str, str] = {
         "High >= 15 employer-disclosed salaries; Medium 5-14 employer-disclosed salaries; "
         "Low < 5 disclosed salaries or predicted-only estimates."
     ),
+    "market_dynamics": (
+        "High >= 30 postings supporting the cited activity slice (e.g., last 7 days); "
+        "Medium 10-29 postings; Low < 10 postings."
+    ),
 }
 
 _COUNTRY_KEYWORDS: list[tuple[tuple[str, ...], str]] = [
@@ -486,11 +490,10 @@ def _resolve_posting_pay(
     posting: JobPosting,
     ext: PostingExtraction | None,
     target_currency: str,
-) -> tuple[str, float | None, float | None, list[str]]:
-    """Resolve normalized annual pay for one posting.
+) -> tuple[str, float | None, float | None, float | None, float | None, str | None, list[str]]:
+    """Resolve normalized annual pay and preserve original raw salary values for auditing.
 
-    Returns (status, low_converted, high_converted, assumptions) where status is
-    'disclosed', 'predicted', or 'undisclosed'.
+    Returns (status, low_converted, high_converted, raw_min, raw_max, raw_currency, assumptions).
     """
     notes: list[str] = []
     src_currency = COUNTRY_DEFAULT_CURRENCY.get(posting.country_code.lower(), "USD")
@@ -529,7 +532,15 @@ def _resolve_posting_pay(
             "Annualized sub-300 salary values assuming 2,080 hours/year.",
         )
         if low_conv is not None and high_conv is not None:
-            return "disclosed", min(low_conv, high_conv), max(low_conv, high_conv), notes
+            return (
+                "disclosed",
+                min(low_conv, high_conv),
+                max(low_conv, high_conv),
+                low_raw,
+                high_raw,
+                src_currency,
+                notes,
+            )
 
     if ext and (ext.text_salary_min or ext.text_salary_max):
         t_cur = (ext.text_salary_currency or src_currency).upper()
@@ -543,7 +554,15 @@ def _resolve_posting_pay(
             "Annualized hourly/periodic text-extracted compensation to annual equivalent.",
         )
         if low_conv is not None and high_conv is not None:
-            return "disclosed", min(low_conv, high_conv), max(low_conv, high_conv), notes
+            return (
+                "disclosed",
+                min(low_conv, high_conv),
+                max(low_conv, high_conv),
+                low_raw,
+                high_raw,
+                t_cur,
+                notes,
+            )
 
     if has_api_salary and posting.salary_is_predicted:
         low_raw = api_min if (api_min and api_min > 0) else api_max
@@ -556,9 +575,17 @@ def _resolve_posting_pay(
             "Annualized sub-300 salary values assuming 2,080 hours/year.",
         )
         if low_conv is not None and high_conv is not None:
-            return "predicted", min(low_conv, high_conv), max(low_conv, high_conv), notes
+            return (
+                "predicted",
+                min(low_conv, high_conv),
+                max(low_conv, high_conv),
+                low_raw,
+                high_raw,
+                src_currency,
+                notes,
+            )
 
-    return "undisclosed", None, None, notes
+    return "undisclosed", None, None, None, None, None, notes
 
 
 def compute_merged_metrics(
@@ -626,7 +653,7 @@ def compute_merged_metrics(
             for skill in unique_skills:
                 skill_counter[skill] += 1
 
-        pay_status, low_conv, high_conv, pay_notes = _resolve_posting_pay(
+        pay_status, low_conv, high_conv, _, _, _, pay_notes = _resolve_posting_pay(
             posting, ext, target_currency
         )
         fx_assumptions_set.update(pay_notes)
@@ -704,14 +731,24 @@ def _format_evidence_salary(
     low: float | None,
     high: float | None,
     currency: str,
+    raw_min: float | None = None,
+    raw_max: float | None = None,
+    raw_currency: str | None = None,
 ) -> str:
     if status == "undisclosed" or low is None or high is None:
         return "Not disclosed"
     cur = currency.upper()
     tag = "disclosed" if status == "disclosed" else "Adzuna predicted"
     if round(low) == round(high):
-        return f"{cur} {round(low):,} / year ({tag})"
-    return f"{cur} {round(low):,} – {round(high):,} / year ({tag})"
+        norm_part = f"{cur} {round(low):,} / year ({tag})"
+    else:
+        norm_part = f"{cur} {round(low):,} – {round(high):,} / year ({tag})"
+    if raw_currency and raw_currency.upper() != cur and raw_min is not None and raw_max is not None:
+        r_cur = raw_currency.upper()
+        if round(raw_min) == round(raw_max):
+            return f"{norm_part} [orig: {r_cur} {round(raw_min):,}]"
+        return f"{norm_part} [orig: {r_cur} {round(raw_min):,}–{round(raw_max):,}]"
+    return norm_part
 
 
 def build_evidence_postings(
@@ -731,7 +768,7 @@ def build_evidence_postings(
         if ext is not None and not ext.is_relevant:
             continue
 
-        pay_status, low_conv, high_conv, _ = _resolve_posting_pay(
+        pay_status, low_conv, high_conv, raw_min, raw_max, raw_cur, _ = _resolve_posting_pay(
             posting, ext, target_currency
         )
         skills: list[str] = []
@@ -751,9 +788,15 @@ def build_evidence_postings(
                 location=posting.location,
                 posted_at=posting.created,
                 salary_display=_format_evidence_salary(
-                    pay_status, low_conv, high_conv, target_currency
+                    pay_status, low_conv, high_conv, target_currency, raw_min, raw_max, raw_cur
                 ),
                 salary_status=pay_status,
+                raw_salary_min=raw_min,
+                raw_salary_max=raw_max,
+                raw_salary_currency=raw_cur,
+                normalized_annual_min=low_conv,
+                normalized_annual_max=high_conv,
+                normalized_currency=target_currency.upper(),
                 redirect_url=posting.redirect_url,
                 extracted_skills=skills,
             )

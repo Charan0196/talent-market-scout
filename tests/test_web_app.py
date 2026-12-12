@@ -213,6 +213,8 @@ def test_web_app_pauses_for_clarification_and_resumes():
     res_data = resumed.json()
     assert res_data["status"] == "completed"
     assert res_data["brief"]["role"] == "Backend Software Engineer"
+    assert len(res_data["brief"]["source_postings"]) == 10
+    assert "demand-side" in res_data["brief"]["hiring_outlook"]["methodology_note"].lower()
 
     missing = client.post("/api/runs/does-not-exist/resume", json={"resume_value": "hi"})
     assert missing.status_code == 404

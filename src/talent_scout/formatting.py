@@ -40,7 +40,15 @@ def render_brief_markdown(brief: MarketBrief) -> str:
     meta_parts.append(
         f"**Hiring Outlook:** `{brief.hiring_outlook.rating}` — {brief.hiring_outlook.one_line_reason}"
     )
-    lines.extend([" | ".join(meta_parts[:-1]), "", meta_parts[-1], ""])
+    lines.extend(
+        [
+            " | ".join(meta_parts[:-1]),
+            "",
+            meta_parts[-1],
+            f"*{brief.hiring_outlook.methodology_note}*",
+            "",
+        ]
+    )
 
     lines.extend(
         [
@@ -126,11 +134,11 @@ def render_brief_markdown(brief: MarketBrief) -> str:
                 "all postings are preserved in the JSON brief."
             )
             lines.append("")
-        lines.append("| ID | Job Title | Employer | Location | Posted | Salary | Job Link |")
+        lines.append("| ID | Job Title | Employer | Location | Posted | Salary | Source |")
         lines.append("| --- | --- | --- | --- | --- | --- | --- |")
         for sp in shown:
             date_str = (sp.posted_at or "Unknown")[:10]
-            link_str = f"[View]({sp.redirect_url})" if sp.redirect_url else "N/A"
+            link_str = f"[Original Link]({sp.redirect_url})" if sp.redirect_url else "N/A"
             lines.append(
                 f"| `{_escape_md_cell(sp.posting_id)}` | "
                 f"{_escape_md_cell(sp.title)} | "

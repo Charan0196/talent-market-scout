@@ -55,15 +55,17 @@ SYNTHESIZE_BRIEF_SYSTEM = """You write an evidence-backed Talent Market Brief fo
 Strict grounding rules:
 - Cite ONLY numbers present in the supplied `MergedMarketMetrics` and run context. NEVER fabricate posting counts, percentages, employers, or salary percentiles.
 - `summary`: 2 to 3 clear sentences summarizing demand, pay picture, and skill priorities for this role and location.
-- `insights`: 3 to 6 concrete findings covering Demand & Volume, Compensation, Skills, and Market Dynamics.
-  Each insight MUST include:
-  - `supporting_postings`: exact count of postings behind that finding (from metrics).
-  - `confidence`: MUST obey these exact thresholds:
-    * Demand & Market Dynamics: High >= 30 relevant postings; Medium 10-29; Low < 10.
+- `insights`: 3 to 6 concrete findings covering Demand, Compensation, Skills, and Market Dynamics (recent activity).
+  Each insight MUST use its own distinct evidence count for `supporting_postings`:
+  - `demand`: `supporting_postings` = `relevant_postings`
+  - `compensation`: `supporting_postings` = `disclosed_count` (never predicted counts)
+  - `skills`: `supporting_postings` = `postings_with_skills`
+  - `market_dynamics` (recent activity): `supporting_postings` = `recency.last_7_days` when citing 7-day activity (or the exact recent slice cited)
+  Each insight MUST obey these confidence thresholds:
+    * Demand & Market Dynamics: High >= 30 supporting postings; Medium 10-29; Low < 10.
     * Skills: High >= 30 postings with extracted skills (`postings_with_skills`); Medium 10-29; Low < 10.
     * Compensation: High >= 15 employer-disclosed salaries; Medium 5-14 disclosed salaries; Low < 5 disclosed salaries or predicted-only estimates.
   - `confidence_rationale`: Write one clean, final sentence citing the exact posting count and threshold; never include scratchpad reasoning or self-corrections.
-  - `confidence_rationale`: explicitly cite the count and threshold.
 - `recommendations`:
   - `suggested_job_title`: clear market-standard title.
   - `salary_band`: specific annual range in the reporting currency derived from the Q1-Median-Q3 metrics (or a transparent benchmark caveat if zero disclosed salaries exist).
@@ -71,7 +73,7 @@ Strict grounding rules:
   - `hiring_strategy_note`: practical 1-2 sentence guidance for ad copy / sourcing.
 - `hiring_outlook`:
   - Choose EXACTLY ONE rating:
-    * `Favourable`: modest competition or abundant postings relative to demand; standard pay is competitive.
-    * `Competitive`: strong active hiring across multiple employers; compensation transparency and ad quality matter.
-    * `Hard to fill`: scarce postings/talent, niche skill mix, or tight supply requiring longer time-to-hire or premium pay.
-  - `one_line_reason`: crisp single sentence tied directly to observed data."""
+    * `Favourable`: modest demand concentration across employers; standard pay is competitive.
+    * `Competitive`: active hiring across multiple employers; compensation transparency and ad quality matter.
+    * `Hard to fill`: scarce postings, niche skill mix, or tight observable demand requiring longer time-to-hire or premium pay.
+  - `one_line_reason`: crisp single sentence framed strictly as a demand-side observation from job postings (do not claim direct candidate scarcity without supply data)."""

@@ -4,61 +4,58 @@
   "seniority": null,
   "work_mode": null,
   "currency": "INR",
-  "summary": "Demand for Data Analysts in Bangalore remains strong with 49 relevant postings, supported by a median disclosed salary of 1,450,000 INR. Core technical requirements heavily center around SQL, Power BI, and Python to attract qualified talent.",
+  "summary": "The talent market for Data Analysts in Bangalore shows active demand with 49 relevant postings and consistent recent activity. Compensation data is available across a moderate sample, pointing to a median annual salary of 1,450,000 INR. Core technical requirements center heavily on SQL and business intelligence skills.",
   "insights": [
     {
       "category": "demand",
-      "finding": "There is strong hiring demand with 49 relevant postings identified in the Bangalore market.",
+      "finding": "There are 49 relevant postings currently active for Data Analysts in Bangalore, indicating solid market demand.",
       "confidence": "High",
       "supporting_postings": 49,
-      "confidence_rationale": "With 49 relevant postings, confidence is high based on the threshold of >= 30 relevant postings."
+      "confidence_rationale": "High confidence is assigned because there are 49 relevant postings, meeting the threshold of >= 30."
     },
     {
       "category": "compensation",
-      "finding": "Employers have disclosed salaries for 7 postings, indicating a median annual pay of 1,450,000 INR.",
+      "finding": "Employer-disclosed salaries are available for 7 postings, reflecting a median annual salary of 1,450,000 INR with a Q1-Q3 range between 1,100,000 INR and 1,550,000 INR.",
       "confidence": "Medium",
       "supporting_postings": 7,
-      "confidence_rationale": "With 7 employer-disclosed salaries, confidence is medium based on the threshold of 5-14 disclosed salaries."
+      "confidence_rationale": "Medium confidence is assigned since there are 7 employer-disclosed salaries, falling within the 5-14 range."
     },
     {
       "category": "skills",
-      "finding": "Extraction identified 9 postings containing specific technical skills, led by SQL appearing in 4 postings.",
-      "confidence": "Low",
-      "supporting_postings": 9,
-      "confidence_rationale": "With 9 postings with extracted skills, confidence is low based on the threshold of < 10 postings with extracted skills."
+      "finding": "Extracted skills are present in 10 postings, with SQL and Business Intelligence appearing as the most frequent requirements.",
+      "confidence": "Medium",
+      "supporting_postings": 10,
+      "confidence_rationale": "Medium confidence is assigned because exactly 10 postings contain extracted skills, meeting the 10-29 threshold."
     },
     {
       "category": "market_dynamics",
-      "finding": "Recruitment activity is steady, with 17 postings published in the last 7 days and 14 postings between 8 to 14 days ago.",
-      "confidence": "High",
-      "supporting_postings": 49,
-      "confidence_rationale": "With 49 relevant postings underpinning market dynamics, confidence is high based on the threshold of >= 30 relevant postings."
+      "finding": "Recent hiring activity remains steady, with 17 postings published within the last 7 days.",
+      "confidence": "Medium",
+      "supporting_postings": 17,
+      "confidence_rationale": "Medium confidence is assigned as 17 postings support the 7-day activity slice, falling into the 10-29 range."
     }
   ],
   "recommendations": {
     "suggested_job_title": "Data Analyst",
-    "salary_band": "1,100,000 INR to 1,550,000 INR",
+    "salary_band": "1,100,000 INR - 1,550,000 INR",
     "top_skills_to_lead": [
       "SQL",
+      "Business Intelligence",
       "Power BI",
-      "Python",
-      "LIMS",
-      "DAX",
-      "Power Query",
-      "API",
-      "PySpark"
+      "Python"
     ],
-    "hiring_strategy_note": "Highlight competitive compensation and core technical requirements like SQL and Power BI clearly in ad copy to attract active candidates in Bangalore."
+    "hiring_strategy_note": "Highlight SQL and Business Intelligence prominently in job ads to attract qualified local talent amidst steady market competition."
   },
   "hiring_outlook": {
     "rating": "Competitive",
-    "one_line_reason": "Active hiring across multiple employers and limited salary transparency make clear targeting and competitive pay essential."
+    "one_line_reason": "Active hiring across multiple employers and moderate posting volumes create a competitive environment where clear compensation and skills alignment are essential.",
+    "methodology_note": "Demand-side assessment inferred from active posting volume, recency, and employer spread; does not directly measure candidate supply or applicant pool depth."
   },
   "metrics": {
     "total_fetched_deduped": 49,
     "relevant_postings": 49,
     "filtered_irrelevant": 0,
-    "postings_with_skills": 9,
+    "postings_with_skills": 10,
     "recency": {
       "last_7_days": 17,
       "days_8_to_14": 14,
@@ -123,6 +120,11 @@
         "share_pct": 8.2
       },
       {
+        "skill": "Business Intelligence",
+        "postings": 3,
+        "share_pct": 6.1
+      },
+      {
         "skill": "Power BI",
         "postings": 2,
         "share_pct": 4.1
@@ -131,11 +133,6 @@
         "skill": "Python",
         "postings": 2,
         "share_pct": 4.1
-      },
-      {
-        "skill": "LIMS",
-        "postings": 1,
-        "share_pct": 2.0
       },
       {
         "skill": "DAX",
@@ -148,7 +145,7 @@
         "share_pct": 2.0
       },
       {
-        "skill": "API",
+        "skill": "PL/SQL",
         "postings": 1,
         "share_pct": 2.0
       },
@@ -158,17 +155,7 @@
         "share_pct": 2.0
       },
       {
-        "skill": "PL/SQL",
-        "postings": 1,
-        "share_pct": 2.0
-      },
-      {
         "skill": "SAS",
-        "postings": 1,
-        "share_pct": 2.0
-      },
-      {
-        "skill": "SAP",
         "postings": 1,
         "share_pct": 2.0
       },
@@ -198,13 +185,15 @@
     "broadening_steps": [],
     "assumptions": [
       "Defaulted reporting currency to 'INR' based on market 'in'.",
-      "Removed 1 duplicate postings across pages/variants (attempt 1)."
+      "Removed 1 duplicate postings across pages/variants (attempt 1).",
+      "Hiring outlook is a demand-side assessment inferred from job postings and recency; candidate supply is not directly measured."
     ],
     "warnings": [],
     "confidence_thresholds": {
       "demand": "High >= 30 relevant postings; Medium 10-29 relevant postings; Low < 10 relevant postings.",
       "skills": "High >= 30 postings with extracted skills; Medium 10-29 postings with extracted skills; Low < 10 postings with extracted skills.",
-      "compensation": "High >= 15 employer-disclosed salaries; Medium 5-14 employer-disclosed salaries; Low < 5 disclosed salaries or predicted-only estimates."
+      "compensation": "High >= 15 employer-disclosed salaries; Medium 5-14 employer-disclosed salaries; Low < 5 disclosed salaries or predicted-only estimates.",
+      "market_dynamics": "High >= 30 postings supporting the cited activity slice (e.g., last 7 days); Medium 10-29 postings; Low < 10 postings."
     },
     "model_used": "gemini-3.5-flash-lite"
   },
@@ -217,10 +206,14 @@
       "posted_at": "2026-11-18T06:48:50Z",
       "salary_display": "Not disclosed",
       "salary_status": "undisclosed",
+      "raw_salary_min": null,
+      "raw_salary_max": null,
+      "raw_salary_currency": null,
+      "normalized_annual_min": null,
+      "normalized_annual_max": null,
+      "normalized_currency": "INR",
       "redirect_url": "https://www.adzuna.in/details/5969568911?utm_medium=api&utm_source=f81df6de",
-      "extracted_skills": [
-        "LIMS"
-      ]
+      "extracted_skills": []
     },
     {
       "posting_id": "5983734064",
@@ -230,6 +223,12 @@
       "posted_at": "2026-12-01T07:05:49Z",
       "salary_display": "Not disclosed",
       "salary_status": "undisclosed",
+      "raw_salary_min": null,
+      "raw_salary_max": null,
+      "raw_salary_currency": null,
+      "normalized_annual_min": null,
+      "normalized_annual_max": null,
+      "normalized_currency": "INR",
       "redirect_url": "https://www.adzuna.in/details/5983734064?utm_medium=api&utm_source=f81df6de",
       "extracted_skills": [
         "Power BI",
@@ -246,6 +245,12 @@
       "posted_at": "2026-12-04T22:07:50Z",
       "salary_display": "Not disclosed",
       "salary_status": "undisclosed",
+      "raw_salary_min": null,
+      "raw_salary_max": null,
+      "raw_salary_currency": null,
+      "normalized_annual_min": null,
+      "normalized_annual_max": null,
+      "normalized_currency": "INR",
       "redirect_url": "https://www.adzuna.in/details/5989783492?utm_medium=api&utm_source=f81df6de",
       "extracted_skills": []
     },
@@ -257,6 +262,12 @@
       "posted_at": "2026-12-03T09:43:44Z",
       "salary_display": "Not disclosed",
       "salary_status": "undisclosed",
+      "raw_salary_min": null,
+      "raw_salary_max": null,
+      "raw_salary_currency": null,
+      "normalized_annual_min": null,
+      "normalized_annual_max": null,
+      "normalized_currency": "INR",
       "redirect_url": "https://www.adzuna.in/details/5987239980?utm_medium=api&utm_source=f81df6de",
       "extracted_skills": []
     },
@@ -268,6 +279,12 @@
       "posted_at": "2026-11-20T09:33:51Z",
       "salary_display": "Not disclosed",
       "salary_status": "undisclosed",
+      "raw_salary_min": null,
+      "raw_salary_max": null,
+      "raw_salary_currency": null,
+      "normalized_annual_min": null,
+      "normalized_annual_max": null,
+      "normalized_currency": "INR",
       "redirect_url": "https://www.adzuna.in/details/5972370915?utm_medium=api&utm_source=f81df6de",
       "extracted_skills": []
     },
@@ -279,8 +296,16 @@
       "posted_at": "2026-11-29T09:41:51Z",
       "salary_display": "Not disclosed",
       "salary_status": "undisclosed",
+      "raw_salary_min": null,
+      "raw_salary_max": null,
+      "raw_salary_currency": null,
+      "normalized_annual_min": null,
+      "normalized_annual_max": null,
+      "normalized_currency": "INR",
       "redirect_url": "https://www.adzuna.in/details/5982300432?utm_medium=api&utm_source=f81df6de",
-      "extracted_skills": []
+      "extracted_skills": [
+        "Business Intelligence"
+      ]
     },
     {
       "posting_id": "5963066900",
@@ -290,10 +315,14 @@
       "posted_at": "2026-11-12T18:12:38Z",
       "salary_display": "Not disclosed",
       "salary_status": "undisclosed",
+      "raw_salary_min": null,
+      "raw_salary_max": null,
+      "raw_salary_currency": null,
+      "normalized_annual_min": null,
+      "normalized_annual_max": null,
+      "normalized_currency": "INR",
       "redirect_url": "https://www.adzuna.in/details/5963066900?utm_medium=api&utm_source=f81df6de",
-      "extracted_skills": [
-        "API"
-      ]
+      "extracted_skills": []
     },
     {
       "posting_id": "5964774530",
@@ -303,6 +332,12 @@
       "posted_at": "2026-11-13T22:20:16Z",
       "salary_display": "Not disclosed",
       "salary_status": "undisclosed",
+      "raw_salary_min": null,
+      "raw_salary_max": null,
+      "raw_salary_currency": null,
+      "normalized_annual_min": null,
+      "normalized_annual_max": null,
+      "normalized_currency": "INR",
       "redirect_url": "https://www.adzuna.in/details/5964774530?utm_medium=api&utm_source=f81df6de",
       "extracted_skills": []
     },
@@ -314,6 +349,12 @@
       "posted_at": "2026-12-12T12:46:17Z",
       "salary_display": "Not disclosed",
       "salary_status": "undisclosed",
+      "raw_salary_min": null,
+      "raw_salary_max": null,
+      "raw_salary_currency": null,
+      "normalized_annual_min": null,
+      "normalized_annual_max": null,
+      "normalized_currency": "INR",
       "redirect_url": "https://www.adzuna.in/details/6000805227?utm_medium=api&utm_source=f81df6de",
       "extracted_skills": [
         "SQL",
@@ -331,9 +372,14 @@
       "posted_at": "2026-11-20T09:41:04Z",
       "salary_display": "Not disclosed",
       "salary_status": "undisclosed",
+      "raw_salary_min": null,
+      "raw_salary_max": null,
+      "raw_salary_currency": null,
+      "normalized_annual_min": null,
+      "normalized_annual_max": null,
+      "normalized_currency": "INR",
       "redirect_url": "https://www.adzuna.in/details/5972408749?utm_medium=api&utm_source=f81df6de",
       "extracted_skills": [
-        "SAP",
         "Databricks"
       ]
     },
@@ -345,6 +391,12 @@
       "posted_at": "2026-11-26T12:42:37Z",
       "salary_display": "Not disclosed",
       "salary_status": "undisclosed",
+      "raw_salary_min": null,
+      "raw_salary_max": null,
+      "raw_salary_currency": null,
+      "normalized_annual_min": null,
+      "normalized_annual_max": null,
+      "normalized_currency": "INR",
       "redirect_url": "https://www.adzuna.in/details/5979238099?utm_medium=api&utm_source=f81df6de",
       "extracted_skills": []
     },
@@ -356,6 +408,12 @@
       "posted_at": "2026-12-09T12:44:10Z",
       "salary_display": "Not disclosed",
       "salary_status": "undisclosed",
+      "raw_salary_min": null,
+      "raw_salary_max": null,
+      "raw_salary_currency": null,
+      "normalized_annual_min": null,
+      "normalized_annual_max": null,
+      "normalized_currency": "INR",
       "redirect_url": "https://www.adzuna.in/details/5995666089?utm_medium=api&utm_source=f81df6de",
       "extracted_skills": []
     },
@@ -367,6 +425,12 @@
       "posted_at": "2026-12-12T12:46:12Z",
       "salary_display": "Not disclosed",
       "salary_status": "undisclosed",
+      "raw_salary_min": null,
+      "raw_salary_max": null,
+      "raw_salary_currency": null,
+      "normalized_annual_min": null,
+      "normalized_annual_max": null,
+      "normalized_currency": "INR",
       "redirect_url": "https://www.adzuna.in/details/6000804540?utm_medium=api&utm_source=f81df6de",
       "extracted_skills": []
     },
@@ -378,6 +442,12 @@
       "posted_at": "2026-12-10T07:20:23Z",
       "salary_display": "Not disclosed",
       "salary_status": "undisclosed",
+      "raw_salary_min": null,
+      "raw_salary_max": null,
+      "raw_salary_currency": null,
+      "normalized_annual_min": null,
+      "normalized_annual_max": null,
+      "normalized_currency": "INR",
       "redirect_url": "https://www.adzuna.in/details/5996767200?utm_medium=api&utm_source=f81df6de",
       "extracted_skills": [
         "SQL",
@@ -392,6 +462,12 @@
       "posted_at": "2026-12-03T09:40:21Z",
       "salary_display": "INR 1,200,000 – 2,000,000 / year (disclosed)",
       "salary_status": "disclosed",
+      "raw_salary_min": 1200000.0,
+      "raw_salary_max": 2000000.0,
+      "raw_salary_currency": "INR",
+      "normalized_annual_min": 1200000.0,
+      "normalized_annual_max": 2000000.0,
+      "normalized_currency": "INR",
       "redirect_url": "https://www.adzuna.in/details/5987233012?utm_medium=api&utm_source=f81df6de",
       "extracted_skills": []
     },
@@ -403,8 +479,16 @@
       "posted_at": "2026-12-04T07:24:41Z",
       "salary_display": "Not disclosed",
       "salary_status": "undisclosed",
+      "raw_salary_min": null,
+      "raw_salary_max": null,
+      "raw_salary_currency": null,
+      "normalized_annual_min": null,
+      "normalized_annual_max": null,
+      "normalized_currency": "INR",
       "redirect_url": "https://www.adzuna.in/details/5988869393?utm_medium=api&utm_source=f81df6de",
-      "extracted_skills": []
+      "extracted_skills": [
+        "Business Intelligence"
+      ]
     },
     {
       "posting_id": "5996252513",
@@ -414,6 +498,12 @@
       "posted_at": "2026-12-09T22:13:58Z",
       "salary_display": "Not disclosed",
       "salary_status": "undisclosed",
+      "raw_salary_min": null,
+      "raw_salary_max": null,
+      "raw_salary_currency": null,
+      "normalized_annual_min": null,
+      "normalized_annual_max": null,
+      "normalized_currency": "INR",
       "redirect_url": "https://www.adzuna.in/details/5996252513?utm_medium=api&utm_source=f81df6de",
       "extracted_skills": []
     },
@@ -425,6 +515,12 @@
       "posted_at": "2026-12-10T20:50:04Z",
       "salary_display": "INR 1,100,000 – 1,800,000 / year (disclosed)",
       "salary_status": "disclosed",
+      "raw_salary_min": 1100000.0,
+      "raw_salary_max": 1800000.0,
+      "raw_salary_currency": "INR",
+      "normalized_annual_min": 1100000.0,
+      "normalized_annual_max": 1800000.0,
+      "normalized_currency": "INR",
       "redirect_url": "https://www.adzuna.in/details/5997996462?utm_medium=api&utm_source=f81df6de",
       "extracted_skills": []
     },
@@ -436,6 +532,12 @@
       "posted_at": "2026-12-05T22:11:21Z",
       "salary_display": "Not disclosed",
       "salary_status": "undisclosed",
+      "raw_salary_min": null,
+      "raw_salary_max": null,
+      "raw_salary_currency": null,
+      "normalized_annual_min": null,
+      "normalized_annual_max": null,
+      "normalized_currency": "INR",
       "redirect_url": "https://www.adzuna.in/details/5991319463?utm_medium=api&utm_source=f81df6de",
       "extracted_skills": []
     },
@@ -447,6 +549,12 @@
       "posted_at": "2026-12-02T18:18:10Z",
       "salary_display": "Not disclosed",
       "salary_status": "undisclosed",
+      "raw_salary_min": null,
+      "raw_salary_max": null,
+      "raw_salary_currency": null,
+      "normalized_annual_min": null,
+      "normalized_annual_max": null,
+      "normalized_currency": "INR",
       "redirect_url": "https://www.adzuna.in/details/5986177203?utm_medium=api&utm_source=f81df6de",
       "extracted_skills": []
     },
@@ -458,6 +566,12 @@
       "posted_at": "2026-11-18T22:11:44Z",
       "salary_display": "Not disclosed",
       "salary_status": "undisclosed",
+      "raw_salary_min": null,
+      "raw_salary_max": null,
+      "raw_salary_currency": null,
+      "normalized_annual_min": null,
+      "normalized_annual_max": null,
+      "normalized_currency": "INR",
       "redirect_url": "https://www.adzuna.in/details/5970531286?utm_medium=api&utm_source=f81df6de",
       "extracted_skills": []
     },
@@ -469,6 +583,12 @@
       "posted_at": "2026-12-08T18:22:15Z",
       "salary_display": "Not disclosed",
       "salary_status": "undisclosed",
+      "raw_salary_min": null,
+      "raw_salary_max": null,
+      "raw_salary_currency": null,
+      "normalized_annual_min": null,
+      "normalized_annual_max": null,
+      "normalized_currency": "INR",
       "redirect_url": "https://www.adzuna.in/details/5994548741?utm_medium=api&utm_source=f81df6de",
       "extracted_skills": []
     },
@@ -480,6 +600,12 @@
       "posted_at": "2026-11-20T22:34:58Z",
       "salary_display": "Not disclosed",
       "salary_status": "undisclosed",
+      "raw_salary_min": null,
+      "raw_salary_max": null,
+      "raw_salary_currency": null,
+      "normalized_annual_min": null,
+      "normalized_annual_max": null,
+      "normalized_currency": "INR",
       "redirect_url": "https://www.adzuna.in/details/5973111570?utm_medium=api&utm_source=f81df6de",
       "extracted_skills": []
     },
@@ -491,6 +617,12 @@
       "posted_at": "2026-12-05T12:41:12Z",
       "salary_display": "Not disclosed",
       "salary_status": "undisclosed",
+      "raw_salary_min": null,
+      "raw_salary_max": null,
+      "raw_salary_currency": null,
+      "normalized_annual_min": null,
+      "normalized_annual_max": null,
+      "normalized_currency": "INR",
       "redirect_url": "https://www.adzuna.in/details/5990723811?utm_medium=api&utm_source=f81df6de",
       "extracted_skills": []
     },
@@ -502,6 +634,12 @@
       "posted_at": "2026-12-03T12:43:48Z",
       "salary_display": "Not disclosed",
       "salary_status": "undisclosed",
+      "raw_salary_min": null,
+      "raw_salary_max": null,
+      "raw_salary_currency": null,
+      "normalized_annual_min": null,
+      "normalized_annual_max": null,
+      "normalized_currency": "INR",
       "redirect_url": "https://www.adzuna.in/details/5987462482?utm_medium=api&utm_source=f81df6de",
       "extracted_skills": []
     },
@@ -513,6 +651,12 @@
       "posted_at": "2026-11-13T18:33:17Z",
       "salary_display": "INR 700,000 – 1,500,000 / year (disclosed)",
       "salary_status": "disclosed",
+      "raw_salary_min": 700000.0,
+      "raw_salary_max": 1500000.0,
+      "raw_salary_currency": "INR",
+      "normalized_annual_min": 700000.0,
+      "normalized_annual_max": 1500000.0,
+      "normalized_currency": "INR",
       "redirect_url": "https://www.adzuna.in/details/5964494066?utm_medium=api&utm_source=f81df6de",
       "extracted_skills": []
     },
@@ -524,6 +668,12 @@
       "posted_at": "2026-11-30T18:17:20Z",
       "salary_display": "Not disclosed",
       "salary_status": "undisclosed",
+      "raw_salary_min": null,
+      "raw_salary_max": null,
+      "raw_salary_currency": null,
+      "normalized_annual_min": null,
+      "normalized_annual_max": null,
+      "normalized_currency": "INR",
       "redirect_url": "https://www.adzuna.in/details/5983333533?utm_medium=api&utm_source=f81df6de",
       "extracted_skills": []
     },
@@ -535,6 +685,12 @@
       "posted_at": "2026-12-12T12:46:18Z",
       "salary_display": "Not disclosed",
       "salary_status": "undisclosed",
+      "raw_salary_min": null,
+      "raw_salary_max": null,
+      "raw_salary_currency": null,
+      "normalized_annual_min": null,
+      "normalized_annual_max": null,
+      "normalized_currency": "INR",
       "redirect_url": "https://www.adzuna.in/details/6000805333?utm_medium=api&utm_source=f81df6de",
       "extracted_skills": []
     },
@@ -546,6 +702,12 @@
       "posted_at": "2026-11-22T22:25:15Z",
       "salary_display": "Not disclosed",
       "salary_status": "undisclosed",
+      "raw_salary_min": null,
+      "raw_salary_max": null,
+      "raw_salary_currency": null,
+      "normalized_annual_min": null,
+      "normalized_annual_max": null,
+      "normalized_currency": "INR",
       "redirect_url": "https://www.adzuna.in/details/5975254354?utm_medium=api&utm_source=f81df6de",
       "extracted_skills": []
     },
@@ -557,6 +719,12 @@
       "posted_at": "2026-11-12T18:32:49Z",
       "salary_display": "INR 700,000 – 1,500,000 / year (disclosed)",
       "salary_status": "disclosed",
+      "raw_salary_min": 700000.0,
+      "raw_salary_max": 1500000.0,
+      "raw_salary_currency": "INR",
+      "normalized_annual_min": 700000.0,
+      "normalized_annual_max": 1500000.0,
+      "normalized_currency": "INR",
       "redirect_url": "https://www.adzuna.in/details/5963084588?utm_medium=api&utm_source=f81df6de",
       "extracted_skills": []
     },
@@ -568,6 +736,12 @@
       "posted_at": "2026-11-13T22:28:07Z",
       "salary_display": "Not disclosed",
       "salary_status": "undisclosed",
+      "raw_salary_min": null,
+      "raw_salary_max": null,
+      "raw_salary_currency": null,
+      "normalized_annual_min": null,
+      "normalized_annual_max": null,
+      "normalized_currency": "INR",
       "redirect_url": "https://www.adzuna.in/details/5964782207?utm_medium=api&utm_source=f81df6de",
       "extracted_skills": []
     },
@@ -579,6 +753,12 @@
       "posted_at": "2026-11-12T22:20:31Z",
       "salary_display": "Not disclosed",
       "salary_status": "undisclosed",
+      "raw_salary_min": null,
+      "raw_salary_max": null,
+      "raw_salary_currency": null,
+      "normalized_annual_min": null,
+      "normalized_annual_max": null,
+      "normalized_currency": "INR",
       "redirect_url": "https://www.adzuna.in/details/5963463980?utm_medium=api&utm_source=f81df6de",
       "extracted_skills": []
     },
@@ -590,8 +770,16 @@
       "posted_at": "2026-12-04T07:24:41Z",
       "salary_display": "Not disclosed",
       "salary_status": "undisclosed",
+      "raw_salary_min": null,
+      "raw_salary_max": null,
+      "raw_salary_currency": null,
+      "normalized_annual_min": null,
+      "normalized_annual_max": null,
+      "normalized_currency": "INR",
       "redirect_url": "https://www.adzuna.in/details/5988869388?utm_medium=api&utm_source=f81df6de",
-      "extracted_skills": []
+      "extracted_skills": [
+        "Business Intelligence"
+      ]
     },
     {
       "posting_id": "5993508417",
@@ -601,6 +789,12 @@
       "posted_at": "2026-12-07T22:08:56Z",
       "salary_display": "Not disclosed",
       "salary_status": "undisclosed",
+      "raw_salary_min": null,
+      "raw_salary_max": null,
+      "raw_salary_currency": null,
+      "normalized_annual_min": null,
+      "normalized_annual_max": null,
+      "normalized_currency": "INR",
       "redirect_url": "https://www.adzuna.in/details/5993508417?utm_medium=api&utm_source=f81df6de",
       "extracted_skills": []
     },
@@ -612,6 +806,12 @@
       "posted_at": "2026-11-16T22:16:20Z",
       "salary_display": "INR 600,000 / year (disclosed)",
       "salary_status": "disclosed",
+      "raw_salary_min": 600000.0,
+      "raw_salary_max": 600000.0,
+      "raw_salary_currency": "INR",
+      "normalized_annual_min": 600000.0,
+      "normalized_annual_max": 600000.0,
+      "normalized_currency": "INR",
       "redirect_url": "https://www.adzuna.in/details/5967974292?utm_medium=api&utm_source=f81df6de",
       "extracted_skills": [
         "Azure"
@@ -625,6 +825,12 @@
       "posted_at": "2026-12-10T09:55:36Z",
       "salary_display": "Not disclosed",
       "salary_status": "undisclosed",
+      "raw_salary_min": null,
+      "raw_salary_max": null,
+      "raw_salary_currency": null,
+      "normalized_annual_min": null,
+      "normalized_annual_max": null,
+      "normalized_currency": "INR",
       "redirect_url": "https://www.adzuna.in/details/5996926719?utm_medium=api&utm_source=f81df6de",
       "extracted_skills": []
     },
@@ -636,6 +842,12 @@
       "posted_at": "2026-12-08T00:28:53Z",
       "salary_display": "INR 1,900,000 – 2,000,000 / year (disclosed)",
       "salary_status": "disclosed",
+      "raw_salary_min": 1900000.0,
+      "raw_salary_max": 2000000.0,
+      "raw_salary_currency": "INR",
+      "normalized_annual_min": 1900000.0,
+      "normalized_annual_max": 2000000.0,
+      "normalized_currency": "INR",
       "redirect_url": "https://www.adzuna.in/details/5993596793?utm_medium=api&utm_source=f81df6de",
       "extracted_skills": [
         "Python",
@@ -650,6 +862,12 @@
       "posted_at": "2026-11-20T12:35:39Z",
       "salary_display": "Not disclosed",
       "salary_status": "undisclosed",
+      "raw_salary_min": null,
+      "raw_salary_max": null,
+      "raw_salary_currency": null,
+      "normalized_annual_min": null,
+      "normalized_annual_max": null,
+      "normalized_currency": "INR",
       "redirect_url": "https://www.adzuna.in/details/5972595057?utm_medium=api&utm_source=f81df6de",
       "extracted_skills": []
     },
@@ -661,6 +879,12 @@
       "posted_at": "2026-11-18T22:33:07Z",
       "salary_display": "Not disclosed",
       "salary_status": "undisclosed",
+      "raw_salary_min": null,
+      "raw_salary_max": null,
+      "raw_salary_currency": null,
+      "normalized_annual_min": null,
+      "normalized_annual_max": null,
+      "normalized_currency": "INR",
       "redirect_url": "https://www.adzuna.in/details/5970562569?utm_medium=api&utm_source=f81df6de",
       "extracted_skills": []
     },
@@ -672,6 +896,12 @@
       "posted_at": "2026-12-03T18:19:12Z",
       "salary_display": "Not disclosed",
       "salary_status": "undisclosed",
+      "raw_salary_min": null,
+      "raw_salary_max": null,
+      "raw_salary_currency": null,
+      "normalized_annual_min": null,
+      "normalized_annual_max": null,
+      "normalized_currency": "INR",
       "redirect_url": "https://www.adzuna.in/details/5987835937?utm_medium=api&utm_source=f81df6de",
       "extracted_skills": []
     },
@@ -683,6 +913,12 @@
       "posted_at": "2026-12-02T22:25:57Z",
       "salary_display": "Not disclosed",
       "salary_status": "undisclosed",
+      "raw_salary_min": null,
+      "raw_salary_max": null,
+      "raw_salary_currency": null,
+      "normalized_annual_min": null,
+      "normalized_annual_max": null,
+      "normalized_currency": "INR",
       "redirect_url": "https://www.adzuna.in/details/5986479610?utm_medium=api&utm_source=f81df6de",
       "extracted_skills": []
     },
@@ -694,6 +930,12 @@
       "posted_at": "2026-12-04T22:10:07Z",
       "salary_display": "INR 1,200,000 – 1,800,000 / year (disclosed)",
       "salary_status": "disclosed",
+      "raw_salary_min": 1200000.0,
+      "raw_salary_max": 1800000.0,
+      "raw_salary_currency": "INR",
+      "normalized_annual_min": 1200000.0,
+      "normalized_annual_max": 1800000.0,
+      "normalized_currency": "INR",
       "redirect_url": "https://www.adzuna.in/details/5989786317?utm_medium=api&utm_source=f81df6de",
       "extracted_skills": []
     },
@@ -705,6 +947,12 @@
       "posted_at": "2026-12-07T18:20:57Z",
       "salary_display": "Not disclosed",
       "salary_status": "undisclosed",
+      "raw_salary_min": null,
+      "raw_salary_max": null,
+      "raw_salary_currency": null,
+      "normalized_annual_min": null,
+      "normalized_annual_max": null,
+      "normalized_currency": "INR",
       "redirect_url": "https://www.adzuna.in/details/5993356835?utm_medium=api&utm_source=f81df6de",
       "extracted_skills": []
     },
@@ -716,6 +964,12 @@
       "posted_at": "2026-12-09T22:16:01Z",
       "salary_display": "Not disclosed",
       "salary_status": "undisclosed",
+      "raw_salary_min": null,
+      "raw_salary_max": null,
+      "raw_salary_currency": null,
+      "normalized_annual_min": null,
+      "normalized_annual_max": null,
+      "normalized_currency": "INR",
       "redirect_url": "https://www.adzuna.in/details/5996255177?utm_medium=api&utm_source=f81df6de",
       "extracted_skills": [
         "Salesforce"
@@ -729,6 +983,12 @@
       "posted_at": "2026-12-03T22:12:52Z",
       "salary_display": "Not disclosed",
       "salary_status": "undisclosed",
+      "raw_salary_min": null,
+      "raw_salary_max": null,
+      "raw_salary_currency": null,
+      "normalized_annual_min": null,
+      "normalized_annual_max": null,
+      "normalized_currency": "INR",
       "redirect_url": "https://www.adzuna.in/details/5988271203?utm_medium=api&utm_source=f81df6de",
       "extracted_skills": []
     },
@@ -740,6 +1000,12 @@
       "posted_at": "2026-12-01T22:41:19Z",
       "salary_display": "Not disclosed",
       "salary_status": "undisclosed",
+      "raw_salary_min": null,
+      "raw_salary_max": null,
+      "raw_salary_currency": null,
+      "normalized_annual_min": null,
+      "normalized_annual_max": null,
+      "normalized_currency": "INR",
       "redirect_url": "https://www.adzuna.in/details/5984919007?utm_medium=api&utm_source=f81df6de",
       "extracted_skills": []
     },
@@ -751,6 +1017,12 @@
       "posted_at": "2026-12-02T12:45:09Z",
       "salary_display": "Not disclosed",
       "salary_status": "undisclosed",
+      "raw_salary_min": null,
+      "raw_salary_max": null,
+      "raw_salary_currency": null,
+      "normalized_annual_min": null,
+      "normalized_annual_max": null,
+      "normalized_currency": "INR",
       "redirect_url": "https://www.adzuna.in/details/5985833675?utm_medium=api&utm_source=f81df6de",
       "extracted_skills": []
     },
@@ -762,6 +1034,12 @@
       "posted_at": "2026-11-14T12:32:14Z",
       "salary_display": "Not disclosed",
       "salary_status": "undisclosed",
+      "raw_salary_min": null,
+      "raw_salary_max": null,
+      "raw_salary_currency": null,
+      "normalized_annual_min": null,
+      "normalized_annual_max": null,
+      "normalized_currency": "INR",
       "redirect_url": "https://www.adzuna.in/details/5965395340?utm_medium=api&utm_source=f81df6de",
       "extracted_skills": []
     },
@@ -773,6 +1051,12 @@
       "posted_at": "2026-11-25T22:34:38Z",
       "salary_display": "Not disclosed",
       "salary_status": "undisclosed",
+      "raw_salary_min": null,
+      "raw_salary_max": null,
+      "raw_salary_currency": null,
+      "normalized_annual_min": null,
+      "normalized_annual_max": null,
+      "normalized_currency": "INR",
       "redirect_url": "https://www.adzuna.in/details/5978647204?utm_medium=api&utm_source=f81df6de",
       "extracted_skills": []
     }

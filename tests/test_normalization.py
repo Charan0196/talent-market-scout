@@ -258,13 +258,18 @@ def test_build_evidence_postings_traces_disclosed_predicted_and_undisclosed():
         ],
     )
 
-    evidence = build_evidence_postings(postings, [batch], target_currency="INR")
+    evidence = build_evidence_postings(postings, [batch], target_currency="USD")
     assert len(evidence) == 2
     assert evidence[0].posting_id == "e1"
     assert evidence[0].salary_status == "disclosed"
-    assert "800,000" in evidence[0].salary_display
+    assert evidence[0].raw_salary_min == 800000
+    assert evidence[0].raw_salary_max == 1000000
+    assert evidence[0].raw_salary_currency == "INR"
+    assert evidence[0].normalized_currency == "USD"
+    assert evidence[0].normalized_annual_min is not None
     assert evidence[0].redirect_url == "https://example.com/e1"
     assert evidence[0].extracted_skills == ["SQL", "PostgreSQL"]
     assert evidence[1].posting_id == "e2"
     assert evidence[1].salary_status == "predicted"
+    assert evidence[1].raw_salary_min == 900000
     assert "predicted" in evidence[1].salary_display.lower()

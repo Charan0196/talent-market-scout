@@ -188,4 +188,5 @@ def test_render_brief_json_and_markdown_contains_all_sections():
     assert "SQL" in md
     assert "## Source Postings Evidence" in md
     assert "https://example.com/101" in md
+    assert "demand-side" in md.lower()
     assert "## Run Notes" in md

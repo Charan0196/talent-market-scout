@@ -109,6 +109,13 @@ class ScriptedLLM:
                                 supporting_postings=15,
                                 confidence_rationale="Consistent requirement.",
                             ),
+                            MarketInsight(
+                                category="market_dynamics",
+                                finding="Strong hiring velocity in the last 7 days.",
+                                confidence="High",
+                                supporting_postings=99,
+                                confidence_rationale="Recent hiring spike.",
+                            ),
                         ],
                         recommendations=Recommendations(
                             suggested_job_title="Data Analyst",
@@ -230,6 +237,12 @@ def test_clear_request_skips_clarification_and_produces_brief():
     assert result["brief"] is not None
     assert result["brief"].metrics.relevant_postings == 15
     assert len(result["brief"].source_postings) == 15
+    assert all(sp.raw_salary_min == 800000 for sp in result["brief"].source_postings)
+    dyn = next(i for i in result["brief"].insights if i.category == "market_dynamics")
+    assert dyn.supporting_postings == result["brief"].metrics.recency.last_7_days
+    assert len(result["brief"].run_notes.assumptions) == len(
+        set(result["brief"].run_notes.assumptions)
+    )
     # Verify confidence guard downgraded compensation insight if disclosed_count < 15 (15 >= 15 -> High)
     assert result["brief"].run_notes.questions_asked == []
     assert "Talent Market Brief" in result["brief_markdown"]

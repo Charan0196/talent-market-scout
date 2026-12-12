@@ -8,15 +8,16 @@
     "user_id": "default_csm",
     "require_plan_approval": false
   },
-  "thread_id": "8ca031bf-d003-43a2-827b-2ebfccf0fbe5",
+  "thread_id": "577ef339-8d6d-40c9-81c1-0bcef48ac15a",
   "interrupts_and_answers": [
     {
       "interrupt": {
         "kind": "clarification",
-        "reason": "The role 'Engineer' is too generic without a specific discipline, and 'Texas' is too broad as a location without a specific city or remote specification.",
+        "reason": "The role 'Engineer' is too broad without a specific discipline, and the location 'Texas' is too broad without a city, metro area, or explicit remote preference.",
         "questions": [
-          "What specific engineering discipline or title are you looking for (e.g., Software Engineer, Civil Engineer, Mechanical Engineer)?",
-          "What specific city or metro area in Texas is this role located in, or is it open to remote work?"
+          "What specific type of engineering role are you hiring for (e.g., Software, Mechanical, Civil)?",
+          "Which city or metro area in Texas is this role located in, or is it fully remote within Texas?",
+          "What level of seniority are you looking for?"
         ],
         "current_request": {
           "role": "Engineer",
